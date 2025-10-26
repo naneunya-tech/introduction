@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seungkyum Kim — Portfolio</title>
+  <meta name="description" content="Personal website of Seungkyum Kim — KOICA professional & MSc Social Science Research Methods (Politics) at the University of Bristol. Data, policy, and development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --surface: #121318;
+      --muted: #8a8f98;
+      --text: #e6e8eb;
+      --brand: #5aa9ff;
+      --brand-2:#7aefc6;
+      --card:#171923;
+      --ring: rgba(122,239,198,.55);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#fbfdff; --surface:#ffffff; --muted:#586174; --text:#0c1020; --card:#f6f8fb; --shadow: 0 10px 30px rgba(12,16,32,.12); }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: var(--bg); color: var(--text);}
+    a{color: var(--brand); text-decoration: none}
+    a:hover{opacity:.9}
+    .wrap{max-width:1100px; margin:0 auto; padding:0 20px}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter: saturate(180%) blur(12px);
+      background: color-mix(in oklab, var(--surface) 80%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--muted) 40%, transparent);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .nav a.logo{display:flex; gap:10px; align-items:center; font-weight:800; letter-spacing:.3px; color:var(--text)}
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px; background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 30%, transparent), color-mix(in oklab, var(--brand-2) 30%, transparent)); border:1px solid color-mix(in oklab, var(--brand) 35%, transparent)}
+    .chip svg{width:18px;height:18px}
+    .nav ul{list-style:none; display:flex; gap:18px; margin:0; padding:0}
+    .nav ul a{color:var(--text); opacity:.8}
+    .nav ul a:hover{opacity:1}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background:var(--surface); color:var(--text); border:1px solid color-mix(in oklab, var(--muted) 40%, transparent)}
+    .btn:hover{transform: translateY(-1px); box-shadow: var(--shadow)}
+    .btn-ghost{background:transparent}
+    .theme-toggle{cursor:pointer}
+
+    /* Hero */
+    .hero{padding:72px 0 40px; position:relative}
+    .grid-hero{display:grid; grid-template-columns: 1.2fr .8fr; gap:36px}
+    .hero h1{font-size: clamp(32px, 4vw, 56px); line-height:1.05; margin:10px 0 14px}
+    .sub{font-size: clamp(16px, 1.6vw, 18px); color:var(--muted)}
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .card{background:var(--card); border:1px solid color-mix(in oklab, var(--muted) 35%, transparent); border-radius: var(--radius); box-shadow: var(--shadow)}
+    .hero-card{padding:20px}
+    .avatar{width:120px; height:120px; border-radius:26px; overflow:hidden; border:1px solid color-mix(in oklab, var(--brand) 40%, transparent)}
+    .avatar img{width:100%; height:100%; object-fit:cover}
+
+    .kpi{display:grid; grid-template-columns: repeat(3,1fr); gap:14px; margin-top:20px}
+    .kpi .k{padding:16px; border-radius:14px; background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 65%, transparent), color-mix(in oklab, var(--surface) 0%, transparent)); border:1px dashed color-mix(in oklab, var(--muted) 35%, transparent)}
+    .k h3{margin:0; font-size:24px}
+    .k p{margin:6px 0 0; color:var(--muted); font-size:12px}
+
+    /* Sections */
+    section{padding:64px 0}
+    h2.section{font-size: clamp(22px, 2.2vw, 28px); margin:0 0 18px}
+    .lead{color:var(--muted)}
+
+    /* About */
+    .about{display:grid; grid-template-columns: 1fr 1fr; gap:24px}
+    .about .box{padding:20px}
+    .tags{display:flex; flex-wrap:wrap; gap:8px}
+    .tag{padding:8px 12px; border-radius:999px; background:color-mix(in oklab, var(--brand) 14%, transparent); border:1px solid color-mix(in oklab, var(--brand) 25%, transparent); font-size:12px}
+
+    /* Timeline */
+    .timeline{position:relative; margin-top:20px}
+    .timeline::before{content:""; position:absolute; left:14px; top:0; bottom:0; width:2px; background: color-mix(in oklab, var(--muted) 35%, transparent)}
+    .t-item{position:relative; padding-left:44px; margin:20px 0}
+    .t-dot{position:absolute; left:6px; top:6px; width:16px; height:16px; border-radius:50%; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:0 0 0 4px color-mix(in oklab, var(--brand) 20%, transparent)}
+    .t-title{margin:0; font-weight:700}
+    .t-meta{margin:6px 0 0; color:var(--muted); font-size:13px}
+
+    /* Projects */
+    .projects{display:grid; grid-template-columns: repeat(12, 1fr); gap:18px}
+    .project{grid-column: span 6; padding:18px; display:flex; flex-direction:column; gap:12px}
+    .project .thumb{aspect-ratio: 16/9; border-radius:12px; background:linear-gradient(135deg, color-mix(in oklab, var(--brand) 25%, transparent), color-mix(in oklab, var(--brand-2) 25%, transparent)); display:flex; align-items:center; justify-content:center; font-weight:700; opacity:.95}
+    .project .meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+    .project .meta .pill{font-size:12px; padding:6px 10px; border-radius:999px; background: color-mix(in oklab, var(--surface) 70%, transparent); border:1px solid color-mix(in oklab, var(--muted) 35%, transparent)}
+
+    /* Skills */
+    .skills{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px}
+    .skill{padding:18px}
+    .meter{height:8px; background: color-mix(in oklab, var(--muted) 25%, transparent); border-radius:999px; overflow:hidden}
+    .meter span{display:block; height:100%; background: linear-gradient(90deg, var(--brand), var(--brand-2))}
+
+    /* Contact */
+    .contact-grid{display:grid; grid-template-columns: 1fr 1fr; gap:24px}
+    form{display:grid; gap:12px}
+    input, textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid color-mix(in oklab, var(--muted) 30%, transparent); background: var(--surface); color: var(--text)}
+    textarea{min-height:120px; resize:vertical}
+    .note{font-size:12px; color:var(--muted)}
+
+    /* Footer */
+    footer{padding:28px 0 48px; color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .grid-hero{grid-template-columns: 1fr}
+      .about{grid-template-columns: 1fr}
+      .projects .project{grid-column: span 12}
+      .skills{grid-template-columns: 1fr;}
+      .contact-grid{grid-template-columns: 1fr}
+    }
+
+    /* Reveal Animations */
+    .reveal{opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease}
+    .reveal.in{opacity:1; transform: none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="logo" aria-label="Home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8.66 5v8l-8.66 5L3.34 16v-8L12 3z" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Seungkyum Kim</span>
+      </a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="btn btn-ghost theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v2m0 14v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M3 12h2m14 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M15.5 12a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Theme
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="grid-hero">
+        <div>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Data • Policy • Development
+          </span>
+          <h1>Hi, I’m <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Seungkyum Kim</span>.</h1>
+          <p class="sub">KOICA professional and MSc (Social Science Research Methods, Politics) at the University of Bristol. I turn messy public data into decisions — focusing on international development, monitoring & evaluation, and evidence-informed policy.</p>
+          <div class="badges">
+            <a class="btn" href="#projects">View Projects</a>
+            <a class="btn" href="#contact">Get in Touch</a>
+            <a class="btn btn-ghost" href="#resume" onclick="alert('Add your resume link below!');">Download CV</a>
+          </div>
+          <div class="kpi">
+            <div class="k"><h3>7+ yrs</h3><p>International development experience</p></div>
+            <div class="k"><h3>$64M</h3><p>Portfolio managed (Ghana, KOICA)</p></div>
+            <div class="k"><h3>R • Python</h3><p>Data analysis & visualization</p></div>
+          </div>
+        </div>
+        <div class="card hero-card">
+          <div style="display:flex; gap:16px; align-items:center">
+            <div class="avatar"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=480&auto=format&fit=crop" alt="Profile" loading="lazy"></div>
+            <div>
+              <h3 style="margin:0 0 6px">Based in Bristol, UK</h3>
+              <p class="lead" style="margin:0">Exploring data for public good • Building a portfolio across ODA analytics, policy evaluation, and ML for social science.</p>
+              <div class="badges" style="margin-top:12px">
+                <a class="btn" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+                <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap">
+      <h2 class="section">About</h2>
+      <p class="lead">I work where <strong>data</strong> meets <strong>development impact</strong> — bridging policy questions with quantitative analysis and clear storytelling. My recent focus: <em>evaluation design, causal inference basics, and reproducible workflows</em> in R/Python.</p>
+      <div class="about">
+        <div class="box card">
+          <h3>Experience</h3>
+          <div class="timeline">
+            <div class="t-item reveal"><span class="t-dot"></span>
+              <p class="t-title">Portfolio Manager (Ghana) — KOICA HQ</p>
+              <p class="t-meta">Managed 8 projects / ~$64M • Strategy & M&E • 2023–2025</p>
+            </div>
+            <div class="t-item reveal"><span class="t-dot"></span>
+              <p class="t-title">Budget & Planning — KOICA</p>
+              <p class="t-meta">Program budgeting • Data-driven reporting • 2021–2023</p>
+            </div>
+            <div class="t-item reveal"><span class="t-dot"></span>
+              <p class="t-title">West Africa Dept. — KOICA</p>
+              <p class="t-meta">Regional portfolio advisory • 2018–2021</p>
+            </div>
+          </div>
+        </div>
+        <div class="box card">
+          <h3>Highlights</h3>
+          <ul>
+            <li>Minister of Foreign Affairs Award (2021)</li>
+            <li>University of Bristol — MSc SSRM (Politics), 2025–2026</li>
+            <li>Yonsei University — BSc Information & Industrial Engineering</li>
+          </ul>
+          <div class="tags" style="margin-top:10px">
+            <span class="tag">Monitoring & Evaluation</span>
+            <span class="tag">Causal Thinking</span>
+            <span class="tag">R / tidyverse</span>
+            <span class="tag">Python / pandas</span>
+            <span class="tag">Tableau & Power BI</span>
+            <span class="tag">Policy Analysis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap">
+      <h2 class="section">Selected Projects</h2>
+      <p class="lead">A few things I’ve built or am building. More on GitHub soon.</p>
+      <div class="projects">
+        <article class="project card reveal">
+          <div class="thumb">ODA Dashboard</div>
+          <h3 style="margin:0">ODA Country Dashboard</h3>
+          <p class="lead">Exploratory dashboard tracking ODA flows, sectors, and outcomes for West Africa. Built with <strong>R (shiny)</strong> and <strong>plotly</strong>.</p>
+          <div class="meta">
+            <span class="pill">R / Shiny</span>
+            <span class="pill">Plotly</span>
+            <span class="pill">Data Wrangling</span>
+          </div>
+          <a class="btn" href="#" aria-label="View project">View</a>
+        </article>
+        <article class="project card reveal">
+          <div class="thumb">Policy Eval</div>
+          <h3 style="margin:0">Policy Evaluation Starter</h3>
+          <p class="lead">Reusable template for <strong>difference-in-differences</strong> and <strong>synthetic control</strong> analyses with tidy reporting.</p>
+          <div class="meta">
+            <span class="pill">R</span>
+            <span class="pill">Causal Inference</span>
+            <span class="pill">Quarto</span>
+          </div>
+          <a class="btn" href="#" aria-label="View project">View</a>
+        </article>
+        <article class="project card reveal">
+          <div class="thumb">ML • Social</div>
+          <h3 style="margin:0">ML for Social Data</h3>
+          <p class="lead">Classification & forecasting on public datasets (education, health, climate). Emphasis on <strong>explainability</strong>.</p>
+          <div class="meta">
+            <span class="pill">Python</span>
+            <span class="pill">scikit‑learn</span>
+            <span class="pill">SHAP</span>
+          </div>
+          <a class="btn" href="#" aria-label="View project">View</a>
+        </article>
+        <article class="project card reveal">
+          <div class="thumb">Blog</div>
+          <h3 style="margin:0">Methods Notes</h3>
+          <p class="lead">Concise explainers on research design (from <em>Positivism</em> to <em>Interpretivism</em>) and practical data tips.</p>
+          <div class="meta">
+            <span class="pill">Writing</span>
+            <span class="pill">Teaching</span>
+          </div>
+          <a class="btn" href="#" aria-label="View project">View</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="wrap">
+      <h2 class="section">Skills</h2>
+      <div class="skills">
+        <div class="skill card reveal">
+          <h3>Data • Analytics</h3>
+          <p class="lead">From cleaning to communicating results.</p>
+          <div class="meter" aria-label="pandas"><span style="width:88%"></span></div>
+          <div class="meter" aria-label="tidyverse" style="margin-top:8px"><span style="width:82%"></span></div>
+          <div class="meter" aria-label="viz" style="margin-top:8px"><span style="width:85%"></span></div>
+        </div>
+        <div class="skill card reveal">
+          <h3>Policy • Evaluation</h3>
+          <ul>
+            <li>Monitoring & Evaluation frameworks</li>
+            <li>Quasi‑experimental designs (intro)</li>
+            <li>Survey design & field ops</li>
+          </ul>
+        </div>
+        <div class="skill card reveal">
+          <h3>Communication</h3>
+          <ul>
+            <li>Executive summaries & dashboards</li>
+            <li>Stakeholder workshops</li>
+            <li>Bilingual (Korean • English) + French fluent</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap">
+      <h2 class="section">Contact</h2>
+      <div class="contact-grid">
+        <div class="card" style="padding:18px">
+          <h3>Let’s collaborate</h3>
+          <p class="lead">Have a project, a dataset, or an idea? I’m open to collaborations in public policy, international development, and data analytics.</p>
+          <p class="note">This form submits via <code>mailto:</code>. Replace with your backend or a form service for production.</p>
+          <form action="mailto:your.email@example.com" method="post" enctype="text/plain">
+            <input name="name" placeholder="Your name" required>
+            <input name="email" type="email" placeholder="Email" required>
+            <textarea name="message" placeholder="Your message"></textarea>
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Elsewhere</h3>
+          <ul>
+            <li><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a id="resume" href="#" onclick="alert('Replace with your resume.pdf link'); return false;">Resume (PDF)</a></li>
+          </ul>
+          <div class="chip" style="margin-top:14px">Available for data‑policy projects</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex; justify-content:space-between; align-items:center">
+      <p>© <span id="year"></span> Seungkyum Kim. Built with vanilla HTML • CSS • JS.</p>
+      <a href="#top" class="btn btn-ghost" id="toTop" aria-label="Back to top">↑ Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href && href.startsWith('#') && href.length>1){
+          e.preventDefault();
+          document.querySelector(href)?.scrollIntoView({behavior:'smooth'});
+        }
+      });
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(el=>{
+        if(el.isIntersecting){ el.target.classList.add('in'); io.unobserve(el.target);} 
+      })
+    }, {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+    // Theme toggle (light/dark) using attribute on html
+    const root = document.documentElement;
+    const key = 'pref-theme';
+    function setTheme(mode){
+      if(mode==='light'){
+        root.style.setProperty('--bg', '#fbfdff');
+        root.style.setProperty('--surface', '#ffffff');
+        root.style.setProperty('--muted', '#586174');
+        root.style.setProperty('--text', '#0c1020');
+        root.style.setProperty('--card', '#f6f8fb');
+        root.style.setProperty('--shadow', '0 10px 30px rgba(12,16,32,.12)');
+      } else {
+        root.style.setProperty('--bg', '#0b0c10');
+        root.style.setProperty('--surface', '#121318');
+        root.style.setProperty('--muted', '#8a8f98');
+        root.style.setProperty('--text', '#e6e8eb');
+        root.style.setProperty('--card', '#171923');
+        root.style.setProperty('--shadow', '0 10px 30px rgba(0,0,0,.35)');
+      }
+      localStorage.setItem(key, mode);
+    }
+    const saved = localStorage.getItem(key);
+    if(saved){ setTheme(saved); }
+    document.getElementById('themeToggle').addEventListener('click', ()=>{
+      const cur = localStorage.getItem(key) || (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+      setTheme(cur==='light'?'dark':'light');
+    });
+
+    // Back to top reveal
+    const toTop = document.getElementById('toTop');
+    const topIO = new IntersectionObserver(([e])=>{
+      toTop.style.opacity = e.isIntersecting? '.0' : '1';
+    });
+    topIO.observe(document.querySelector('main'));
+  </script>
+</body>
+</html>
