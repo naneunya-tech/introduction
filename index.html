@@ -85,6 +85,7 @@
     .projects{display:grid; grid-template-columns: repeat(12, 1fr); gap:18px}
     .project{grid-column: span 6; padding:18px; display:flex; flex-direction:column; gap:12px}
     .project .thumb{aspect-ratio: 16/9; border-radius:12px; background:linear-gradient(135deg, color-mix(in oklab, var(--brand) 25%, transparent), color-mix(in oklab, var(--brand-2) 25%, transparent)); display:flex; align-items:center; justify-content:center; font-weight:700; opacity:.95}
+    .thumb img{width:100%; height:100%; object-fit:cover; object-position:top; border-radius:inherit}
     .project .meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
     .project .meta .pill{font-size:12px; padding:6px 10px; border-radius:999px; background: color-mix(in oklab, var(--surface) 70%, transparent); border:1px solid color-mix(in oklab, var(--muted) 35%, transparent)}
 
@@ -112,6 +113,15 @@
       .skills{grid-template-columns: 1fr;}
       .contact-grid{grid-template-columns: 1fr}
     }
+
+    @media (max-width: 640px){
+      .nav{height:auto; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; gap:8px}
+      .nav ul{order:3; width:100%; justify-content:space-between}
+    }
+    section{scroll-margin-top:72px}
+    section.wrap{padding:40px 20px}
+    section.hero.wrap{padding-top:64px}
+    .hero-card{align-self:start}
 
     /* Reveal Animations */
     .reveal{opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease}
@@ -151,7 +161,6 @@
           <div class="badges">
             <a class="btn" href="#projects">View Projects</a>
             <a class="btn" href="#contact">Get in Touch</a>
-            <a class="btn btn-ghost" href="#resume" onclick="alert('Add your resume link below!');">Download CV</a>
           </div>
           <div class="kpi">
             <div class="k"><h3>7+ yrs</h3><p>International development experience</p></div>
@@ -161,13 +170,11 @@
         </div>
         <div class="card hero-card">
           <div style="display:flex; gap:16px; align-items:center">
-            <div class="avatar"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=480&auto=format&fit=crop" alt="Profile" loading="lazy"></div>
             <div>
               <h3 style="margin:0 0 6px">Based in Bristol, UK</h3>
               <p class="lead" style="margin:0">Exploring data for public good • Building a portfolio across ODA analytics, policy evaluation, and ML for social science.</p>
               <div class="badges" style="margin-top:12px">
-                <a class="btn" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
-                <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a class="btn" href="https://github.com/naneunya-tech" target="_blank" rel="noreferrer">GitHub</a>
               </div>
             </div>
           </div>
@@ -217,10 +224,10 @@
 
     <section id="projects" class="wrap">
       <h2 class="section">Selected Projects</h2>
-      <p class="lead">A few things I’ve built or am building. More on GitHub soon.</p>
+      <p class="lead">A few things I’ve built or am building. More on GitHub.</p>
       <div class="projects">
         <article class="project card reveal">
-          <div class="thumb">Korea ODA</div>
+          <div class="thumb"><img src="projects/oda-report/thumb.jpg" alt="Charts from the Korea ODA report" loading="lazy"></div>
           <h3 style="margin:0">Korea’s ODA Flows, 2016–2025</h3>
           <p class="lead">How the size, partner countries and sectors of Korea’s bilateral aid have changed compared with other DAC donors, with ideas for programme planning. In Korean.</p>
           <div class="meta">
@@ -231,7 +238,7 @@
           <a class="btn" href="projects/oda-report/" aria-label="View Korea’s ODA Flows, 2016–2025">View</a>
         </article>
         <article class="project card reveal">
-          <div class="thumb">Migration Map</div>
+          <div class="thumb"><img src="projects/migration-map/thumb.jpg" alt="World map of migration flows" loading="lazy"></div>
           <h3 style="margin:0">Global Migration Flows, 2019–2022</h3>
           <p class="lead">Interactive map of estimated migration between 181 countries and territories, by year, direction and country. In Korean.</p>
           <div class="meta">
@@ -250,7 +257,6 @@
             <span class="pill">Plotly</span>
             <span class="pill">Data Wrangling</span>
           </div>
-          <a class="btn" href="#" aria-label="View project">View</a>
         </article>
         <article class="project card reveal">
           <div class="thumb">Policy Eval</div>
@@ -261,7 +267,6 @@
             <span class="pill">Causal Inference</span>
             <span class="pill">Quarto</span>
           </div>
-          <a class="btn" href="#" aria-label="View project">View</a>
         </article>
         <article class="project card reveal">
           <div class="thumb">ML • Social</div>
@@ -272,7 +277,6 @@
             <span class="pill">scikit‑learn</span>
             <span class="pill">SHAP</span>
           </div>
-          <a class="btn" href="#" aria-label="View project">View</a>
         </article>
         <article class="project card reveal">
           <div class="thumb">Blog</div>
@@ -282,7 +286,6 @@
             <span class="pill">Writing</span>
             <span class="pill">Teaching</span>
           </div>
-          <a class="btn" href="#" aria-label="View project">View</a>
         </article>
       </div>
     </section>
@@ -322,20 +325,11 @@
         <div class="card" style="padding:18px">
           <h3>Let’s collaborate</h3>
           <p class="lead">Have a project, a dataset, or an idea? I’m open to collaborations in public policy, international development, and data analytics.</p>
-          <p class="note">This form submits via <code>mailto:</code>. Replace with your backend or a form service for production.</p>
-          <form action="mailto:your.email@example.com" method="post" enctype="text/plain">
-            <input name="name" placeholder="Your name" required>
-            <input name="email" type="email" placeholder="Email" required>
-            <textarea name="message" placeholder="Your message"></textarea>
-            <button class="btn" type="submit">Send</button>
-          </form>
         </div>
         <div class="card" style="padding:18px">
           <h3>Elsewhere</h3>
           <ul>
-            <li><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-            <li><a id="resume" href="#" onclick="alert('Replace with your resume.pdf link'); return false;">Resume (PDF)</a></li>
+            <li><a href="https://github.com/naneunya-tech" target="_blank" rel="noreferrer">GitHub</a></li>
           </ul>
           <div class="chip" style="margin-top:14px">Available for data‑policy projects</div>
         </div>
