@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국제 이주 흐름 지도, 2019–2022 | Seungkyum Kim</title>
+<meta name="description" content="Meta 추정치로 본 2019–2022년 181개 국가·지역 간 이주 흐름 지도">
+<script>
+{const s=localStorage.getItem('pref-theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}
+</script>
+<link rel="stylesheet" href="../assets/project.css">
+<style>
+.mg{--in:#257de0;--out:#f47230;--mix:var(--color-panel);display:flex;flex-direction:column;gap:var(--cds-gap-lg);max-width:1320px;color:var(--color-fg)}
+.mg h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.2}
+.mg h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.mg p{margin:0;line-height:1.65;word-break:keep-all}
+.mg .lead{margin-top:var(--cds-gap-sm);font-size:var(--cds-font-size-heading);max-width:62ch}
+.mg .lead b{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.mg .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.mg .bar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-lg);align-items:center}
+.mg .ctl{display:flex;align-items:center;gap:8px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.mg .seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden}
+.mg button{font:inherit;color:var(--color-fg);background:var(--color-panel);border:0;padding:8px 12px;min-height:36px;cursor:pointer}
+.mg .seg button+button{border-left:1px solid var(--color-border-line)}
+.mg button[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
+.mg button:focus-visible,.mg select:focus-visible{outline:2px solid var(--in);outline-offset:-2px}
+.mg .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.mg .maphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-sm)}
+.mg .map{position:relative;min-height:150px}
+.mg .map svg{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.mg .zoom{display:inline-flex;gap:4px}
+.mg .zoom button{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);min-width:36px;padding:4px 10px}
+.mg .land{stroke:var(--color-panel);stroke-width:calc(.6px/var(--k,1))}
+.mg .land.on,.mg .tiny.on{cursor:pointer}
+.mg .land.hov{stroke:var(--color-fg);stroke-width:calc(1.4px/var(--k,1))}
+.mg .land.sel{stroke:var(--color-fg);stroke-width:calc(1.8px/var(--k,1))}
+.mg .arc{fill:none;stroke-width:calc(var(--w)*1px/var(--k,1));stroke-linecap:round}
+.mg .hit{fill:none;stroke:transparent;stroke-width:calc((var(--w) + 8)*1px/var(--k,1));pointer-events:stroke}
+.mg .run{fill:none;stroke:var(--color-bg);stroke-width:calc(2.2px/var(--k,1));stroke-linecap:round;stroke-dasharray:0 16;pointer-events:none;opacity:.95}
+.mg .arcs.dim .arc{opacity:.12}.mg .arcs.dim .run{opacity:0}.mg .arcs.dim .arc.hot{opacity:1}
+@media (prefers-reduced-motion:no-preference){.mg .run{animation:mgflow 1.1s linear infinite}@keyframes mgflow{to{stroke-dashoffset:-16}}}
+@media (prefers-reduced-motion:reduce){.mg .run{display:none}}
+.mg svg text{font-size:12px;fill:var(--cds-text-secondary)}
+.mg .nm{font-size:calc(12px/var(--k,1))!important;fill:var(--color-fg)!important;stroke:var(--color-panel);stroke-width:calc(3px/var(--k,1));paint-order:stroke;stroke-linejoin:round;pointer-events:none;text-anchor:middle}
+.mg .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption);line-height:1.5;z-index:5;max-width:240px;white-space:pre-line;font-variant-numeric:tabular-nums}
+.mg .legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
+.mg .scale{display:inline-flex}
+.mg .scale span{display:flex;flex-direction:column;align-items:center;width:52px;font-variant-numeric:tabular-nums}
+.mg .scale i{display:block;width:100%;height:10px;margin-bottom:3px}
+.mg .key{display:inline-flex;align-items:center;gap:6px}
+.mg .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:var(--cds-gap-md)}
+.mg table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-sm)}
+.mg th,.mg td{padding:7px 6px;border-bottom:1px solid var(--color-border-line);text-align:left;word-break:keep-all}
+.mg th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.mg .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mg .line{position:relative;min-height:260px;margin-top:var(--cds-gap-sm)}
+.mg .lk{display:inline-block;width:14px;height:3px;border-radius:2px}
+.mg [hidden]{display:none!important}
+.mg details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.7;word-break:keep-all}
+.mg details summary{cursor:pointer;color:var(--color-fg)}
+.mg details p{margin-top:6px;max-width:80ch}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../../#projects">← Seungkyum Kim, Projects</a></nav>
+<main>
+<div class="mg" lang="ko">
+<header>
+<h1 id="top">국제 이주 흐름 지도, 2019–2022</h1>
+<p class="lead" id="lead-world" data-show="world"><span data-draw="year">—</span>년에 이주한 사람은 약 <b data-draw="v" data-source="headline" data-field="inflow" data-row="0">—</b> 명입니다. 가장 큰 흐름은 <b data-draw="t" data-source="headline" data-field="top" data-row="0">—</b>(약 <b data-draw="v" data-source="headline" data-field="top_n" data-row="0">—</b> 명)입니다.</p>
+<p class="lead" id="lead-focus" data-show="focus" hidden><span data-draw="year">—</span>년 <b data-draw="t" data-source="headline" data-field="name" data-row="0">—</b>: 유입 약 <b data-draw="v" data-source="headline" data-field="inflow" data-row="0">—</b> 명, 유출 약 <b data-draw="v" data-source="headline" data-field="outflow" data-row="0">—</b> 명, 순이동 <b data-draw="s" data-source="headline" data-field="net" data-row="0">—</b> 명입니다.</p>
+</header>
+
+<div class="bar" id="controls">
+<div class="ctl"><span>연도</span><div class="seg" role="group" aria-label="연도"><button data-p="year" data-v="2019">2019</button><button data-p="year" data-v="2020">2020</button><button data-p="year" data-v="2021">2021</button><button data-p="year" data-v="2022">2022</button></div></div>
+<div class="ctl"><span>보기</span><div class="seg" role="group" aria-label="보기"><button data-p="metric" data-v="net">순이동</button><button data-p="metric" data-v="in">유입</button><button data-p="metric" data-v="out">유출</button></div></div>
+<label class="ctl">국가 <select class="dash-select" id="country" data-draw="country" data-source="totals" aria-label="국가"></select></label>
+<label class="ctl">흐름선 <select class="dash-select" id="topn" aria-label="흐름선 개수"><option value="20">상위 20개</option><option value="50">상위 50개</option><option value="100">상위 100개</option></select></label>
+</div>
+
+<section class="card" id="map-card" data-embeddable>
+<div class="maphead"><div><h2 id="map-title">어디에서 어디로 이동했나</h2>
+<p class="sub" data-show="world">국가를 누르면 그 나라의 흐름만 볼 수 있습니다.</p>
+<p class="sub" data-show="focus" hidden>색은 선택한 나라와 주고받은 인원입니다. 선은 파랑이 유입, 주황이 유출입니다. 같은 나라를 다시 누르면 전체로 돌아갑니다.</p></div>
+<div class="zoom"><button data-z="1.6" aria-label="확대">+</button><button data-z="0.625" aria-label="축소">−</button><button data-z="0">전체</button></div></div>
+<div class="map" data-draw="map" data-source="geo shade corridors"></div>
+<div class="legend"><span data-draw="legend"></span>
+<span class="key"><svg width="54" height="12" aria-hidden="true"><defs><linearGradient id="mgk"><stop offset="0" stop-color="currentColor" stop-opacity=".12"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs><rect y="3" width="54" height="5" rx="2.5" fill="url(#mgk)"/></svg>흐린 쪽이 출발, 진한 쪽이 도착. 굵을수록 많음</span></div>
+</section>
+
+<div class="two">
+<section class="card" id="rank-card" data-embeddable>
+<h2 id="rank-title">규모가 큰 이동 경로 10개</h2>
+<table data-source="corridors" data-row-key="pair"><thead><tr><th data-field="from_name">출발</th><th data-field="to_name">도착</th><th class="num" data-field="n">이주자(명)</th></tr></thead><tbody data-draw="rank"></tbody></table>
+</section>
+<section class="card" id="month-card" data-embeddable>
+<h2 id="month-title">월별 이주자 수</h2>
+<div class="legend" data-show="focus" hidden><span class="key"><i class="lk" style="background:var(--in)"></i>유입</span><span class="key"><i class="lk" style="background:var(--out)"></i>유출</span></div>
+<p class="sub" data-show="world">전 세계 합계</p>
+<div class="line" data-draw="month" data-source="monthly_sel"></div>
+</section>
+</div>
+
+<p class="sub">자료: Data for Good at Meta, <a href="https://data.humdata.org/dataset/international-migration-flows">International Migration Flows</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>), 연도·국가별로 집계·가공. 국경: Natural Earth.</p>
+<details id="notes"><summary>데이터 읽는 법과 한계</summary>
+<p>Meta가 Facebook 이용 기록으로 추정한 월별 국가 간 이주자 수(International Migration Flows)이며, 공식 통계가 아닙니다. 이주는 한 나라에 1년 넘게 살던 사람이 다른 나라로 옮겨 1년 넘게 머문 경우를 뜻합니다. 국가별 Facebook 이용률과 소득 수준에 따라 가중치를 적용했습니다.</p>
+<p>개인정보 보호를 위해 무작위 잡음을 더하고 음수는 0으로 바꾼 값이라, 작은 흐름은 실제보다 크게 나올 수 있습니다. 규모가 작은 나라와 경로는 참고용으로만 보세요.</p>
+<p>중국, 그리고 이란처럼 회색으로 표시된 나라는 원자료에 없습니다. 따라서 “전 세계 합계”는 자료에 있는 181개 국가·지역 사이의 합계입니다.</p>
+<p>국가 합계와 월별 값은 원자료 전체로 계산했습니다. 경로와 국가 선택 시의 색은 네 해 중 한 번이라도 연 50명 이상인 경로만 담았고, 이 경로들이 전체 이주자의 약 99%입니다. 국경은 Natural Earth 자료이며 영유권에 대한 입장이 아닙니다.</p>
+<p>출처: AI at Meta, <a href="https://ai.meta.com/ai-for-good/datasets/international-migration-flows/">International Migration Flows</a> · 방법론: <a href="https://arxiv.org/abs/2504.11691">Measuring Global Migration Flows using Online Data</a></p>
+</details>
+</div>
+</main>
+<script src="../assets/d3.min.js"></script>
+<script>window.DASH_SOURCES={flows:'data/flows.csv',geo:'data/geo.json',monthly:'data/monthly.csv',totals:'data/totals.csv'};</script>
+<script src="../assets/dash.js"></script>
+<script>
+const P = () => ({year:'2022', metric:'net', country:'', top:'50', ...dash.params()});
+const nf = d3.format(',');
+const man = (v) => { const a = Math.abs(v); return a >= 1e5 ? nf(Math.round(a/1e4)) + '만' : a >= 1e4 ? (a/1e4).toFixed(1) + '만' : nf(a); };
+const sign = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + man(v);
+
+dash.calc('headline', {title:'선택한 연도·국가의 합계', description:'유입, 유출, 순이동과 가장 큰 이동 경로', inputs:['totals','flows'], fn:(totals, flows) => {
+  const p = {year:'2022', country:'', ...dash.params()}, y = 'y' + p.year;
+  const nm = new Map(totals.map(r => [r.iso, r.name]));
+  const rows = totals.filter(r => r.year === p.year && (!p.country || r.iso === p.country));
+  let top = null;
+  for (const r of flows) if ((!p.country || r.from === p.country || r.to === p.country) && (!top || +r[y] > +top[y])) top = r;
+  const s = k => rows.reduce((a, r) => a + +r[k], 0);
+  return [{name: p.country ? nm.get(p.country) : '전 세계', inflow: s('inflow'), outflow: s('outflow'), net: s('net'), top: top ? nm.get(top.from) + ' → ' + nm.get(top.to) : '', top_n: top ? +top[y] : 0}];
+}});
+dash.calc('corridors', {title:'지도에 그린 이동 경로', description:'선택한 조건에서 인원이 많은 순서의 경로', inputs:['flows','totals'], fn:(flows, totals) => {
+  const p = {year:'2022', metric:'net', country:'', top:'50', ...dash.params()}, c = p.country, y = 'y' + p.year;
+  const nm = new Map(totals.map(r => [r.iso, r.name]));
+  return flows.filter(r => +r[y] > 0 && (!c || (p.metric !== 'out' && r.to === c) || (p.metric !== 'in' && r.from === c)))
+    .map(r => ({pair: r.from + '-' + r.to, from: r.from, to: r.to, from_name: nm.get(r.from), to_name: nm.get(r.to), n: +r[y]}))
+    .sort((a, b) => b.n - a.n).slice(0, +p.top);
+}});
+dash.calc('shade', {title:'국가별 색상 값', description:'전체 보기에서는 국가별 합계, 국가 선택 시에는 그 나라와 주고받은 인원', inputs:['flows','totals'], fn:(flows, totals) => {
+  const p = {year:'2022', metric:'net', country:'', ...dash.params()}, c = p.country, y = 'y' + p.year;
+  if (!c) return totals.filter(r => r.year === p.year).map(r => ({iso: r.iso, name: r.name, inflow: +r.inflow, outflow: +r.outflow, value: p.metric === 'net' ? +r.net : p.metric === 'in' ? +r.inflow : +r.outflow}));
+  const m = new Map(totals.filter(r => r.year === p.year && r.iso !== c).map(r => [r.iso, {iso: r.iso, name: r.name, inflow: 0, outflow: 0}]));
+  for (const r of flows) { if (r.to === c && m.has(r.from)) m.get(r.from).inflow = +r[y]; if (r.from === c && m.has(r.to)) m.get(r.to).outflow = +r[y]; }
+  return [...m.values()].map(r => ({...r, value: p.metric === 'net' ? r.inflow - r.outflow : p.metric === 'in' ? r.inflow : r.outflow}));
+}});
+dash.calc('monthly_sel', {title:'월별 이주자 수(선택)', description:'선택한 국가 또는 전 세계의 월별 값', inputs:['monthly'], fn:(monthly) => {
+  const c = dash.params().country || 'WORLD';
+  return monthly.filter(r => r.iso === c).map(r => ({month: r.month, inflow: +r.inflow, outflow: +r.outflow}));
+}});
+
+// 컨트롤
+const each = (q, f) => document.querySelectorAll('.mg ' + q).forEach(f);
+each('button[data-p]', b => b.addEventListener('click', () => dash.setParams({[b.dataset.p]: b.dataset.v})));
+each('#topn', s => s.addEventListener('change', () => dash.setParams({top: s.value})));
+dash.onData(() => { const p = P();
+  each('button[data-p]', b => b.setAttribute('aria-pressed', String(p[b.dataset.p] === b.dataset.v)));
+  each('#topn', s => { s.value = p.top; });
+  each('[data-show]', e => { e.hidden = (e.dataset.show === 'focus') !== !!p.country; });
+});
+dash.draw('country', sel => {
+  const t = dash.data('totals'), p = P();
+  const L = t.status === 'ok' ? t.data.filter(r => r.year === '2022').sort((a, b) => a.name.localeCompare(b.name, 'ko')) : [];
+  sel.replaceChildren(new Option('전 세계', ''), ...L.map(r => new Option(r.name, r.iso)));
+  sel.value = p.country; sel.onchange = () => dash.setParams({country: sel.value});
+});
+
+const cell = (el, f) => { const h = dash.data('headline'); el.textContent = h.status === 'ok' && h.data ? f(h.data[0][el.dataset.field]) : '—'; };
+dash.draw('v', el => cell(el, man)); dash.draw('s', el => cell(el, sign)); dash.draw('t', el => cell(el, String));
+dash.draw('year', el => { el.textContent = P().year; });
+
+// 색: 부호별 한 색상, 크기별 4단계
+const STEP = [18, 38, 62, 90];
+const cuts = p => p.country ? [100, 1000, 10000] : p.metric === 'net' ? [10000, 100000, 500000] : [50000, 200000, 1000000];
+const tint = (v, p) => { const h = p.metric === 'out' || (p.metric === 'net' && v < 0) ? '--out' : '--in';
+  return `color-mix(in oklab, var(${h}) ${STEP[d3.bisectRight(cuts(p), Math.abs(v))]}%, var(--color-panel))`; };
+const NONE = 'color-mix(in oklab, var(--color-fg) 9%, var(--color-panel))';
+const short = v => v >= 1e4 ? nf(v/1e4) + '만' : nf(v);
+dash.draw('legend', el => { const p = P(), c = cuts(p);
+  const pos = [[short(c[0]) + ' 미만', 0], [short(c[0]) + '+', 1], [short(c[1]) + '+', 2], [short(c[2]) + '+', 3]].map(([t, i]) => ({t, i, h: p.metric === 'out' ? '--out' : '--in'}));
+  const all = p.metric === 'net' ? [...pos.map(d => ({...d, h: '--out'})).reverse(), ...pos] : pos;
+  el.className = 'key'; el.style.flexWrap = 'wrap';
+  const lab = document.createElement('span'); lab.textContent = p.metric === 'net' ? '순이동(명): 주황 유출 초과, 파랑 유입 초과' : p.metric === 'in' ? '유입, 명' : '유출, 명';
+  const sc = document.createElement('span'); sc.className = 'scale';
+  for (const d of all) { const s = document.createElement('span'), i = document.createElement('i'); i.style.background = `color-mix(in oklab, var(${d.h}) ${STEP[d.i]}%, var(--color-panel))`; s.append(i, d.t); s.style.width = p.metric === 'net' ? 'clamp(39px,5vw,56px)' : '64px'; s.style.fontSize = '11px'; s.style.whiteSpace = 'nowrap'; s.style.letterSpacing = p.metric === 'net' ? '-.04em' : ''; sc.append(s); }
+  const nd = document.createElement('span'), ni = document.createElement('i'); nd.className = 'key'; ni.style.cssText = `width:14px;height:10px;background:${NONE}`; nd.append(ni, '자료 없음');
+  el.replaceChildren(lab, sc, nd);
+});
+
+const place = (tip, box, x, y) => { tip.style.left = Math.max(0, Math.min(x + 14, box.clientWidth - tip.offsetWidth - 2)) + 'px'; tip.style.top = Math.max(0, y - tip.offsetHeight - 12) + 'px'; };
+let zoomT = d3.zoomIdentity, live = null;
+each('button[data-z]', b => b.addEventListener('click', () => { if (!live) return; const s = live.svg.transition().duration(250);
+  +b.dataset.z ? s.call(live.zoom.scaleBy, +b.dataset.z) : s.call(live.zoom.transform, d3.zoomIdentity); }));
+
+dash.draw('map', el => {
+  const G = dash.data('geo'), S = dash.data('shade'), C = dash.data('corridors'), p = P();
+  if ([G, S, C].some(d => d.status === 'error')) { el.textContent = '지도 데이터를 불러오지 못했습니다.'; return; }
+  if ([G, S, C].some(d => d.status !== 'ok' || !d.data)) { el.textContent = '—'; return; }
+  const W = el.clientWidth || 800, H = Math.round(W * .48);
+  const geo = (Array.isArray(G.data) ? G.data : G.data.rows).map(r => ({...r, area: +r.area, lon: +r.lon, lat: +r.lat, primary: +r.primary, g: typeof r.geometry === 'string' ? JSON.parse(r.geometry) : r.geometry}));
+  const proj = d3.geoNaturalEarth1().rotate([-11, 0]).fitExtent([[6, 6], [W - 6, H - 8]], {type: 'GeometryCollection', geometries: geo.map(d => d.g).filter(g => g.coordinates.length)}), path = d3.geoPath(proj);
+  const val = new Map(S.data.map(r => [r.iso, r])), at = new Map(geo.filter(r => r.primary).map(r => [r.iso, proj([r.lon, r.lat])]));
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `${p.year}년 국가 간 이주 흐름 지도. 상위 ${C.data.length}개 경로를 선으로 표시`);
+  const root = svg.append('g'), defs = root.append('defs'), tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true;
+  const fill = d => d.iso === p.country && d.iso ? 'var(--color-fg)' : val.has(d.iso) ? tint(val.get(d.iso).value, p) : NONE;
+  const show = (e, text) => { tip.textContent = text; tip.hidden = false; const [x, y] = d3.pointer(e, el); place(tip, el, x, y); };
+  const pick = d => { if (d.iso) dash.setParams({country: d.iso === p.country ? '' : d.iso}); };
+  const about = d => { const v = val.get(d.iso); if (d.iso && d.iso === p.country) return `${d.name}\n선택한 나라`; if (!v) return `${d.name}\n자료 없음`;
+    const f = geo.find(r => r.iso === p.country), t = f ? `${d.name} ↔ ${f.name}\n${d.name} → ${f.name} ${nf(v.inflow)}명\n${f.name} → ${d.name} ${nf(v.outflow)}명` : `${d.name}\n유입 ${nf(v.inflow)}명\n유출 ${nf(v.outflow)}명`;
+    const n = v.inflow - v.outflow; return `${t}\n순이동 ${n > 0 ? '+' : n < 0 ? '−' : ''}${nf(Math.abs(n))}명`; };
+  const wire = s => s.classed('on', d => !!d.iso).classed('sel', d => !!d.iso && d.iso === p.country).style('fill', fill)
+    .on('pointermove', function (e, d) { d3.select(this).classed('hov', true); show(e, about(d)); }).on('pointerleave', function () { d3.select(this).classed('hov', false); tip.hidden = true; }).on('click', (e, d) => pick(d));
+  wire(root.append('g').selectAll('path').data(geo.filter(d => d.g.coordinates.length)).join('path').attr('class', 'land').attr('d', d => path(d.g)));
+  const tiny = wire(root.append('g').selectAll('circle').data(geo.filter(d => d.primary && d.area < 9)).join('circle').attr('class', 'land tiny').attr('cx', d => at.get(d.iso)[0]).attr('cy', d => at.get(d.iso)[1]));
+
+  // 오른쪽으로 휘는 곡선: 왕복 경로가 겹치지 않음
+  const mx = d3.max(C.data, d => d.n) || 1, w = d3.scaleSqrt([0, mx], [.4, Math.max(5, Math.min(9, W / 110))]);
+  const arcs = C.data.filter(d => at.has(d.from) && at.has(d.to)).map((d, i) => { const a = at.get(d.from), b = at.get(d.to), dx = b[0] - a[0], dy = b[1] - a[1], q = .22;
+    const m = [(a[0] + b[0]) / 2 - dy * q, (a[1] + b[1]) / 2 + dx * q]; if (p.country || Math.hypot(dx, dy) > W * .2) m[1] = (a[1] + b[1]) / 2 - Math.abs(dx * q) * (dx >= 0 ? 1 : .55);
+    return {...d, i, a, b, path: `M${a}Q${m} ${b}`, col: p.country ? `color-mix(in oklab, var(${d.to === p.country ? '--in' : '--out'}) 62%, var(--color-fg))` : 'var(--color-fg)'}; }).reverse();
+  const gr = defs.selectAll('linearGradient').data(arcs).join('linearGradient').attr('id', d => 'mga' + d.i).attr('gradientUnits', 'userSpaceOnUse').attr('x1', d => d.a[0]).attr('y1', d => d.a[1]).attr('x2', d => d.b[0]).attr('y2', d => d.b[1]);
+  gr.append('stop').attr('offset', 0).style('stop-color', d => d.col).attr('stop-opacity', .1);
+  gr.append('stop').attr('offset', 1).style('stop-color', d => d.col).attr('stop-opacity', .85);
+  const ag = root.append('g').attr('class', 'arcs');
+  const vis = ag.append('g').selectAll('path').data(arcs).join('path').attr('class', 'arc').attr('d', d => d.path).attr('stroke', d => `url(#mga${d.i})`).style('--w', d => w(d.n));
+  ag.append('g').selectAll('path').data(arcs.filter(d => w(d.n) > 3.4)).join('path').attr('class', 'run').attr('d', d => d.path);
+  ag.append('g').selectAll('path').data(arcs).join('path').attr('class', 'hit').attr('d', d => d.path).style('--w', d => w(d.n))
+    .on('pointermove', (e, d) => { ag.classed('dim', true); vis.classed('hot', v => v === d); show(e, `${d.from_name} → ${d.to_name}\n${nf(d.n)}명`); })
+    .on('pointerleave', () => { ag.classed('dim', false); tip.hidden = true; })
+    .on('click', (e, d) => { const [x, y] = d3.pointer(e, root.node()); const hit = geo.find(r => r.iso && r.g.coordinates.length && d3.geoContains(r.g, proj.invert([x, y]))); if (hit) pick(hit); });
+
+  // 이름: 많이 오간 나라부터, 겹치면 생략
+  const wt = new Map(); for (const d of C.data) for (const k of [d.from, d.to]) wt.set(k, (wt.get(k) || 0) + d.n);
+  const order = [...wt].sort((a, b) => (b[0] === p.country) - (a[0] === p.country) || b[1] - a[1]).map(d => d[0]).filter(k => at.has(k));
+  const nameOf = new Map(geo.filter(r => r.primary).map(r => [r.iso, r.name])), nl = root.append('g');
+  const labels = k => { const used = [], keep = [], lim = Math.min(60, (W < 600 ? 7 : 16) * k); for (const c of order) { if (keep.length >= lim) break; const [x, y] = at.get(c), n = nameOf.get(c), hw = n.length * 6.5 / k + 2 / k, hh = 8 / k, yy = y + 15 / k;
+      if (used.some(u => Math.abs(u[0] - x) < u[2] + hw && Math.abs(u[1] - yy) < hh * 2)) continue; used.push([x, yy, hw]); keep.push({c, x, y: yy + 4 / k, n}); }
+    nl.selectAll('text').data(keep, d => d.c).join('text').attr('class', 'nm').attr('x', d => d.x).attr('y', d => d.y).text(d => d.n); };
+  const zoom = d3.zoom().scaleExtent([1, 12]).translateExtent([[0, 0], [W, H]]).filter(e => e.type === 'wheel' ? e.ctrlKey || e.metaKey : !e.button && (e.type !== 'touchstart' || e.touches.length > 1 || zoomT.k > 1))
+    .on('zoom', e => { zoomT = e.transform; root.attr('transform', zoomT).style('--k', zoomT.k); tiny.attr('r', 3 / Math.sqrt(zoomT.k)); labels(zoomT.k); tip.hidden = true; });
+  live = {svg, zoom};
+  el.replaceChildren(svg.node(), tip);
+  svg.call(zoom).on('dblclick.zoom', null).call(zoom.transform, zoomT);
+});
+
+dash.draw('rank', tb => { const C = dash.data('corridors');
+  d3.select(tb).selectAll('tr').data(C.status === 'ok' && C.data ? C.data.slice(0, 10) : []).join('tr').attr('data-key', d => d.pair)
+    .selectAll('td').data(d => [d.from_name, d.to_name, nf(d.n)]).join('td').attr('class', (d, i) => i === 2 ? 'num' : null).text(d => d);
+});
+
+dash.draw('month', el => { const M = dash.data('monthly_sel'), p = P();
+  if (M.status === 'error') { el.textContent = '월별 데이터를 불러오지 못했습니다.'; return; }
+  if (M.status !== 'ok' || !M.data || !M.data.length) { el.textContent = '—'; return; }
+  const D = M.data.map(r => ({...r, t: new Date(r.month + '-01T00:00:00Z')})), W = el.clientWidth || 400, H = W > 480 ? 350 : 270, m = {t: 24, r: 14, b: 26, l: 48};
+  const keys = p.country ? [['inflow', '유입', '--in'], ['outflow', '유출', '--out']] : [['inflow', '이주자', '--in']];
+  const x = d3.scaleUtc(d3.extent(D, d => d.t), [m.l, W - m.r]), y = d3.scaleLinear([0, d3.max(D, d => Math.max(d.inflow, p.country ? d.outflow : 0))], [H - m.b, m.t]).nice(4);
+  const svg = d3.create('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2019년 1월부터 2022년 12월까지 월별 이주자 수');
+  const y0 = new Date(p.year + '-01-01T00:00:00Z'), y1 = new Date(p.year + '-12-01T00:00:00Z');
+  svg.append('rect').attr('x', x(y0)).attr('width', x(y1) - x(y0)).attr('y', m.t).attr('height', H - m.b - m.t).style('fill', 'var(--color-fg)').attr('opacity', .05);
+  for (const t of y.ticks(4)) { svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)'); svg.append('text').attr('x', m.l - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t >= 1e4 ? nf(t / 1e4) + '만' : nf(t)); }
+  for (const yr of [2019, 2020, 2021, 2022]) { const X = x(new Date(Date.UTC(yr, 0, 1))); svg.append('text').attr('x', X).attr('y', H - 8).text(yr); }
+  for (const [k, , c] of keys) svg.append('path').datum(D).attr('fill', 'none').style('stroke', `var(${c})`).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('d', d3.line(d => x(d.t), d => y(d[k])));
+  const cur = svg.append('g').attr('display', 'none'); cur.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)');
+  const dots = cur.selectAll('circle').data(keys).join('circle').attr('r', 4).style('fill', d => `var(${d[2]})`).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true;
+  svg.on('pointermove', e => { const [px] = d3.pointer(e, svg.node()), i = d3.bisector(d => d.t).center(D, x.invert(px)), d = D[i]; cur.attr('display', null).attr('transform', `translate(${x(d.t)},0)`); dots.attr('cy', k => y(d[k[0]]));
+    tip.textContent = [d.month.replace('-', '년 ').replace(/ 0/, ' ') + '월', ...keys.map(k => `${k[1]} ${nf(d[k[0]])}명`)].join('\n'); tip.hidden = false; place(tip, el, x(d.t), 90); })
+    .on('pointerleave', () => { cur.attr('display', 'none'); tip.hidden = true; });
+  el.replaceChildren(svg.node(), tip);
+});
+</script>
+</body>
+</html>

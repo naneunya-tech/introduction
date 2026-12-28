@@ -1,0 +1,140 @@
+{
+"rows": [
+{
+"rank": 1,
+"code": "KHM",
+"country": "캄보디아",
+"avg_2016_18": 60.8,
+"avg_2023_25": 162.3,
+"change_pct": 167.0
+},
+{
+"rank": 2,
+"code": "BGD",
+"country": "방글라데시",
+"avg_2016_18": 47.3,
+"avg_2023_25": 162.0,
+"change_pct": 242.5
+},
+{
+"rank": 3,
+"code": "VNM",
+"country": "베트남",
+"avg_2016_18": 167.4,
+"avg_2023_25": 140.8,
+"change_pct": -15.9
+},
+{
+"rank": 4,
+"code": "IDN",
+"country": "인도네시아",
+"avg_2016_18": 51.0,
+"avg_2023_25": 131.8,
+"change_pct": 158.4
+},
+{
+"rank": 5,
+"code": "UKR",
+"country": "우크라이나",
+"avg_2016_18": 0.6,
+"avg_2023_25": 125.2,
+"change_pct": null
+},
+{
+"rank": 6,
+"code": "EGY",
+"country": "이집트",
+"avg_2016_18": 25.4,
+"avg_2023_25": 122.0,
+"change_pct": 380.5
+},
+{
+"rank": 7,
+"code": "MNG",
+"country": "몽골",
+"avg_2016_18": 46.3,
+"avg_2023_25": 117.9,
+"change_pct": 154.6
+},
+{
+"rank": 8,
+"code": "PHL",
+"country": "필리핀",
+"avg_2016_18": 53.2,
+"avg_2023_25": 109.6,
+"change_pct": 106.0
+},
+{
+"rank": 9,
+"code": "UZB",
+"country": "우즈베키스탄",
+"avg_2016_18": 39.8,
+"avg_2023_25": 108.9,
+"change_pct": 173.7
+},
+{
+"rank": 10,
+"code": "ETH",
+"country": "에티오피아",
+"avg_2016_18": 60.5,
+"avg_2023_25": 103.6,
+"change_pct": 71.3
+},
+{
+"rank": 11,
+"code": "LAO",
+"country": "라오스",
+"avg_2016_18": 51.9,
+"avg_2023_25": 88.9,
+"change_pct": 71.3
+},
+{
+"rank": 12,
+"code": "ECU",
+"country": "에콰도르",
+"avg_2016_18": 26.4,
+"avg_2023_25": 71.8,
+"change_pct": 172.0
+},
+{
+"rank": 13,
+"code": "MAR",
+"country": "모로코",
+"avg_2016_18": 5.5,
+"avg_2023_25": 64.1,
+"change_pct": 1058.4
+},
+{
+"rank": 14,
+"code": "COL",
+"country": "콜롬비아",
+"avg_2016_18": 25.6,
+"avg_2023_25": 62.3,
+"change_pct": 143.1
+},
+{
+"rank": 15,
+"code": "TZA",
+"country": "탄자니아",
+"avg_2016_18": 55.8,
+"avg_2023_25": 61.5,
+"change_pct": 10.3
+}
+],
+"meta": [
+{
+"label": "build.py",
+"value": "# Builds report datasets from OECD CRS (DSD_CRS@DF_CRS v1.8) extracts.\n# Measure: ODA (100), gross disbursements (D), constant 2024 USD millions (Q), all channels/modalities.\nimport pandas as pd, json, sys, pycountry\nR='/tmp/oda/raw/'; O='/mnt/project-files/oda-report/data/'\nCODE=open(__file__).read()\nsec=dict(json.load(open(R+'CL_DAC_SECTOR.json'))); area=dict(json.load(open(R+'CL_AREA_ORG.json')))\niso={c.alpha_3 for c in pycountry.countries}|{'XKV'}\nKO={'KHM':'캄보디아','BGD':'방글라데시','VNM':'베트남','IDN':'인도네시아','UKR':'우크라이나','EGY':'이집트','MNG':'몽골','PHL':'필리핀','UZB':'우즈베키스탄','ETH':'에티오피아','LAO':'라오스','ECU':'에콰도르','MAR':'모로코','COL':'콜롬비아','TZA':'탄자니아','PRY':'파라과이','KGZ':'키르기스스탄','SLV':'엘살바도르','BOL':'볼리비아','NIC':'니카라과','TJK':'타지키스탄','AGO':'앙골라','GHA':'가나','TLS':'동티모르','CUB':'쿠바','FJI':'피지','GTM':'과테말라','KAZ':'카자흐스탄','LKA':'스리랑카','MMR':'미얀마','NPL':'네팔','RWA':'르완다','UGA':'우간다','KEN':'케냐','SEN':'세네갈','PER':'페루','MOZ':'모잠비크','PAK':'파키스탄','JOR':'요르단','IRQ':'이라크','AFG':'아프가니스탄','SYR':'시리아','YEM':'예멘','PSE':'팔레스타인','TUR':'튀르키예','LBN':'레바논','NGA':'나이지리아','COD':'콩고민주공화국','SSD':'남수단','SOM':'소말리아','SDN':'수단','IND':'인도','MEX':'멕시코','HND':'온두라스','DOM':'도미니카공화국','PAN':'파나마','PNG':'파푸아뉴기니','CMR':'카메룬','CIV':'코트디부아르','TUN':'튀니지','AZE':'아제르바이잔','GEO':'조지아','ARM':'아르메니아','MDA':'몰도바','SRB':'세르비아','ALB':'알바니아','BRA':'브라질','CHN':'중국','THA':'태국','MYS':'말레이시아','HTI':'아이티','ZMB':'잠비아','MWI':'말라위','MDG':'마다가스카르','BFA':'부르키나파소','MLI':'말리','NER':'니제르','TCD':'차드'}\nSK={'110':'교육','120':'보건','121':'보건 일반','122':'기초보건','130':'인구·생식보건','140':'식수·위생','151':'공공행정·시민사회','152':'분쟁·평화·안보','160':'기타 사회인프라','210':'교통·물류','220':'통신(ICT)','230':'에너지','240':'금융서비스','250':'비즈니스 지원','311':'농업','312':'임업','313':'수산','321':'산업','322':'광물자원','323':'건설','331':'무역정책','332':'관광','410':'환경보호 일반','430':'기타 다분야','510':'일반예산지원','520':'식량원조','600':'부채 관련','720':'긴급구호','730':'재건·복구','740':'재난예방(DRR)','910':'공여국 행정비용','930':'공여국 내 난민비용','998':'미배분'}\nDN={'KOR':'한국','DAC':'DAC 전체','JPN':'일본','USA':'미국','DEU':'독일','GBR':'영국','FRA':'프랑스','AUS':'호주','CAN':'캐나다'}\ndef load(f):\n    d=pd.read_csv(R+f,usecols=range(18),dtype={'SECTOR':str,'RECIPIENT':str,'DONOR':str})\n    return d[['DONOR','RECIPIENT','SECTOR','TIME_PERIOD','OBS_VALUE']].rename(columns={'TIME_PERIOD':'y','OBS_VALUE':'v'})\ndr=load('donor_recip.csv'); ds=load('donor_sector.csv'); ps=load('partner_sector.csv')\nY=list(range(2016,2026)); RECENT=[2023,2024,2025]; EARLY=[2016,2017,2018]\ndef save(name,rows,desc):\n    json.dump({'rows':rows,'meta':[{'label':'build.py','value':CODE,'type':'code','lang':'python'},{'label':'Input','value':'OECD CRS (sdmx.oecd.org, DSD_CRS@DF_CRS 1.8), 2026-12-27 다운로드'},{'label':'Note','value':desc}]},open(O+name+'.json','w'),ensure_ascii=False,indent=0)\nr1=lambda x: None if pd.isna(x) else round(float(x),1)\nr2=lambda x: None if pd.isna(x) else round(float(x),2)\n# 1 trend\ntot=ds[(ds.SECTOR=='1000')&(ds.RECIPIENT=='DPGC')].pivot_table(index='y',columns='DONOR',values='v',aggfunc='sum').loc[Y]\nrows=[{'year':int(y),**{k:r1(tot.loc[y,k]) for k in DN},'kor_share_pct':r2(tot.loc[y,'KOR']/tot.loc[y,'DAC']*100)} for y in Y]\nsave('trend',rows,'연도별 공여국 양자 ODA 총지출(개도국 전체 대상), 백만 USD(2024년 불변가격). kor_share_pct = 한국/DAC 전체.')\n# 2 korea top recipients\nc=dr[dr.RECIPIENT.isin(iso)]\nkc=c[c.DONOR=='KOR'].pivot_table(index='RECIPIENT',columns='y',values='v',aggfunc='sum').fillna(0)\nkc['early']=kc[EARLY].mean(axis=1); kc['recent']=kc[RECENT].mean(axis=1)\ntop=kc.sort_values('recent',ascending=False).head(15)\nrows=[{'rank':i+1,'code':k,'country':KO.get(k,area[k]),'avg_2016_18':r1(x.early),'avg_2023_25':r1(x.recent),'change_pct':r1((x.recent/x.early-1)*100) if x.early>1 else None} for i,(k,x) in enumerate(top.iterrows())]\nsave('kor_top',rows,'한국 양자 ODA 상위 15개 수원국, 3개년 평균(2016–18 vs 2023–25), 백만 USD(2024년 불변). 국가 미배분분 제외.')\ns=kc[RECENT].mean(axis=1); s=s/s.sum(); se=kc[EARLY].mean(axis=1); se=se/se.sum()\n# 3 region/income shares (avg 2023-25)\nreg={'S':'아시아','F':'아프리카','A':'중남미','E':'유럽','O':'오세아니아'}; inc={'LDC':'최빈국(LDC)','FSCAC':'취약국'}\na=dr[dr.RECIPIENT.isin(list(reg)+list(inc)+['DPGC','DPGC_X','INC_X'])&dr.y.isin(RECENT)].pivot_table(index='DONOR',columns='RECIPIENT',values='v',aggfunc='sum')\nrows=[{'donor':DN[d],'code':d,**{reg[k]:r1(a.loc[d,k]/(a.loc[d,'DPGC']-a.loc[d,'DPGC_X'])*100) for k in reg},**{inc[k]:r1(a.loc[d,k]/(a.loc[d,'DPGC']-a.loc[d,'INC_X'])*100) for k in inc},'지역 미배분':r1(a.loc[d,'DPGC_X']/a.loc[d,'DPGC']*100)} for d in DN]\nsave('region_share',rows,'공여국별 지역 비중(%)은 지역이 특정된 지원액 대비, 최빈국·취약국 비중은 소득군이 특정된 지원액 대비, 2023–25 합계 기준. 지역 미배분 = 전체 대비 지역 미특정 비중.')\n# 4 sector comparison (avg 2023-25)\nS3=[k for k in SK]\nsd=ds[ds.SECTOR.isin(S3+['1000'])&ds.y.isin(RECENT)&(ds.RECIPIENT=='DPGC')].pivot_table(index='SECTOR',columns='DONOR',values='v',aggfunc='sum').fillna(0)\nden=sd.loc['1000']-sd.loc['910']-sd.loc['930']\nsh=sd.div(den)*100\nke=ds[ds.SECTOR.isin(S3+['1000'])&ds.y.isin(EARLY)&(ds.DONOR=='KOR')&(ds.RECIPIENT=='DPGC')].groupby('SECTOR').v.sum(); ke=ke/(ke['1000']-ke.get('910',0)-ke.get('930',0))*100\nrows=[]\nfor k in S3:\n    if k in('121','122','910','930'): continue\n    rows.append({'code':k,'sector':SK[k],'KOR':r2(sh.loc[k,'KOR']),'DAC':r2(sh.loc[k,'DAC']),'JPN':r2(sh.loc[k,'JPN']),'USA':r2(sh.loc[k,'USA']),'DEU':r2(sh.loc[k,'DEU']),'GBR':r2(sh.loc[k,'GBR']),'FRA':r2(sh.loc[k,'FRA']),'gap_pp':r2(sh.loc[k,'KOR']-sh.loc[k,'DAC']),'rca':r2(sh.loc[k,'KOR']/sh.loc[k,'DAC']) if sh.loc[k,'DAC']>0 else None,'kor_of_dac_pct':r2(sd.loc[k,'KOR']/sd.loc[k,'DAC']*100) if sd.loc[k,'DAC']>0 else None,'KOR_2016_18':r2(ke.get(k,0))})\nsave('sector_cmp',rows,'분야별 비중(%, 공여국 내 비용인 행정비용(910)·난민비용(930)을 뺀 양자 ODA 총지출 대비), 2023–25 합계 기준. gap_pp = 한국−DAC(%p), rca = 한국 비중/DAC 비중.')\n# 5 country positioning\ncr=c[c.y.isin(RECENT)].pivot_table(index='RECIPIENT',columns='DONOR',values='v',aggfunc='sum').fillna(0)/3\ncr=cr[cr.DAC>50]; cr['share']=cr.KOR/cr.DAC*100\ncr=cr.sort_values('share',ascending=False).head(15)\nrows=[{'code':k,'country':KO.get(k,area[k]),'kor':r1(x.KOR),'dac':r1(x.DAC),'kor_share_pct':r1(x.share)} for k,x in cr.iterrows()]\nsave('country_pos',rows,'DAC 전체 지원액 중 한국 비중 상위 15개국(연평균 DAC 지원 5천만 달러 이상), 2023–25 연평균, 백만 USD(2024년 불변).')\n# 6 2025 sector cut\nsc=ds[ds.SECTOR.isin(S3+['1000'])&(ds.RECIPIENT=='DPGC')&ds.y.isin([2024,2025])].pivot_table(index='SECTOR',columns=['DONOR','y'],values='v',aggfunc='sum').fillna(0)\nrows=[]\nfor k in ['1000','151','720','130','122','120','311','110','140','740','410','152','210','230']:\n    x=sc.loc[k]; rows.append({'code':k,'sector':'전체' if k=='1000' else SK[k],'dac_2024':r1(x[('DAC',2024)]),'dac_2025':r1(x[('DAC',2025)]),'change_pct':r1((x[('DAC',2025)]/x[('DAC',2024)]-1)*100),'usa_share_2024_pct':r1(x[('USA',2024)]/x[('DAC',2024)]*100),'usa_change':r1(x[('USA',2025)]-x[('USA',2024)]),'kor_2025':r1(x[('KOR',2025)])})\nsave('sector_cut',rows,'DAC 전체 분야별 지출 변화 2024→2025, 백만 USD(2024년 불변). 2025년은 최신 보고분으로 추후 수정될 수 있음.')\n# 7 partner gap: US-driven drops in Korea's top partners\np=ps[ps.SECTOR.isin(['110','120','130','140','151','152','720','311','410'])].pivot_table(index=['RECIPIENT','SECTOR'],columns=['DONOR','y'],values='v',aggfunc='sum').fillna(0)\nrows=[]\nfor (rc,sk),x in p.iterrows():\n    du=x[('USA',2025)]-x[('USA',2024)]; dd=x[('DAC',2025)]-x[('DAC',2024)]\n    if du<-15: rows.append({'key':f'{rc}-{sk}','country':KO.get(rc,area[rc]),'sector':SK[sk],'dac_2024':r1(x[('DAC',2024)]),'dac_2025':r1(x[('DAC',2025)]),'dac_change':r1(dd),'usa_change':r1(du),'kor_2025':r1(x[('KOR',2025)])})\nrows=sorted(rows,key=lambda r:r['usa_change'])\nsave('partner_gap',rows,'한국 상위 12개 협력국에서 미국 지원이 2024→2025 1,500만 달러 이상 줄어든 분야(사회·거버넌스·인도적 분야 한정), 백만 USD(2024년 불변).')\nprint('top10 share early/recent', round(se.sort_values(ascending=False).head(10).sum()*100,1), round(s.sort_values(ascending=False).head(10).sum()*100,1))\nfor f in ['trend','kor_top','region_share','sector_cmp','country_pos','sector_cut','partner_gap']:\n    print(f, len(json.load(open(O+f+'.json'))['rows']))\n",
+"type": "code",
+"lang": "python"
+},
+{
+"label": "Input",
+"value": "OECD CRS (sdmx.oecd.org, DSD_CRS@DF_CRS 1.8), 2026-12-27 다운로드"
+},
+{
+"label": "Note",
+"value": "한국 양자 ODA 상위 15개 수원국, 3개년 평균(2016–18 vs 2023–25), 백만 USD(2024년 불변). 국가 미배분분 제외."
+}
+]
+}

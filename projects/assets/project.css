@@ -1,0 +1,13 @@
+:root{color-scheme:light;--color-bg:#fbfdff;--color-panel:#fff;--color-fg:#0c1020;--color-fg-muted:#586174;--color-border-line:#dce2ea;--color-ok:#1b7a4b;--color-warn:#9a5b00;--cds-chart-grid:#e6eaf0;--cds-chart-axis:#9aa3b2;--cds-chart-muted:#9aa3b2;--cds-chart-reference:#586174;--c0:#257de0;--c1:#e0622a;--link:#1a66c2;
+--cds-text-secondary:var(--color-fg-muted);--cds-surface-popover:var(--color-panel);--cds-border:var(--color-border-line);--cds-shadow-popover:0 6px 20px rgba(12,16,32,.16);
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-gap-xl:44px;--cds-pad-lg:20px;--cds-radius:12px;--cds-font-size-caption:13px;--cds-font-size-body:16px;--cds-font-size-heading:19px;--cds-font-size-title:clamp(26px,4vw,36px);--cds-font-weight-medium:600;--sans:Inter,system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;--font-anthropic-serif:var(--sans)}
+:root[data-theme=dark]{color-scheme:dark;--color-bg:#0b0c10;--color-panel:#171923;--color-fg:#e6e8eb;--color-fg-muted:#a0a6b0;--color-border-line:#2c303c;--color-ok:#6fd39f;--color-warn:#e9b15c;--cds-chart-grid:#272b36;--cds-chart-axis:#6b7280;--cds-chart-muted:#7b8291;--cds-chart-reference:#a0a6b0;--c0:#5aa9ff;--c1:#f58a5b;--link:#7fbcff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--sans);line-height:1.6;word-break:keep-all}
+a{color:var(--link)}
+.top{max-width:1320px;margin:0 auto;padding:18px 20px 0;font-size:14px}
+main{max-width:1320px;margin:0 auto;padding:24px 20px 72px}
+h1{letter-spacing:-.02em}
+.oda{margin:0 auto}.oda h1,.mg h1{font-weight:700!important}.oda .kpi .num{font-weight:700!important}
+.oda .grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))!important}
+.dash-select{font:inherit;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:7px 10px;min-height:36px}

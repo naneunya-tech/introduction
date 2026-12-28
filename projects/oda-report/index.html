@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국 ODA 흐름 분석: 2016–2025 | Seungkyum Kim</title>
+<meta name="description" content="OECD CRS 데이터로 본 한국 양자 ODA의 규모, 협력국, 분야별 흐름과 사업 기획 인사이트">
+<script>
+{const s=localStorage.getItem('pref-theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}
+</script>
+<link rel="stylesheet" href="../assets/project.css">
+<style>
+.oda{display:flex;flex-direction:column;gap:var(--cds-gap-xl);max-width:1100px}
+.oda h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.oda h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.oda .lead{color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0;max-width:70ch}
+.oda .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-md)}
+.oda .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md)}
+.oda .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.oda .kpi .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.oda .kpi .num{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0}
+.oda .kpi .cmp{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.oda .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--cds-gap-md)}
+.oda .chart{position:relative;min-height:260px}
+.oda .chart.tall{min-height:420px}
+.oda svg text{font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary)}
+.oda svg .lbl{fill:var(--color-fg)}
+.oda .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:5}
+.oda .tip b{font-weight:var(--cds-font-weight-medium)}
+.oda .legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.oda .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.oda .tw{overflow-x:auto}
+.oda table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.oda th,.oda td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.oda th:first-child,.oda td:first-child{text-align:left}
+.oda th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.oda .ins{display:grid;gap:var(--cds-gap-md)}
+.oda .ins .card h3{margin:0 0 var(--cds-gap-xs);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.oda .ins .card p{margin:0;line-height:1.6}
+.oda .tag{display:inline-block;font-size:var(--cds-font-size-caption);padding:0 6px;border-radius:4px;border:1px solid var(--color-warn);color:var(--color-warn);margin-left:6px;vertical-align:1px}
+.oda .tag.fact{border-color:var(--color-ok);color:var(--color-ok)}
+.oda details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.6}
+.oda details summary{cursor:pointer;color:var(--color-fg)}
+.oda .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../../#projects">← Seungkyum Kim, Projects</a></nav>
+<main>
+<div class="oda" data-read lang="ko">
+<header id="top">
+<h1>한국 ODA 흐름 분석: 2016–2025</h1>
+<p class="lead">한국 양자 ODA는 2016년 <span data-draw="v" data-source="trend" data-field="KOR" data-where="year=2016" data-fmt="usd">—</span>에서 2025년 <span data-draw="v" data-source="trend" data-field="KOR" data-where="year=2025" data-fmt="usd">—</span>로 늘었고, 미국 등 주요 공여국이 원조를 줄인 2025년에는 DAC 전체 대비 비중이 <span data-draw="v" data-source="trend" data-field="kor_share_pct" data-where="year=2025" data-fmt="pct">—</span>까지 올랐습니다. 지원은 아시아·인프라·보건에 집중되고, 거버넌스·인구·생식보건·인도적 분야는 주요 공여국보다 비중이 낮습니다.</p>
+<p class="sub">출처: OECD CRS · 양자 ODA 총지출 · 2024년 불변 USD · 2025년 수치는 최신 보고분이라 추후 수정될 수 있음</p>
+</header>
+
+<section class="kpis" id="kpis">
+<div class="card kpi" id="kpi-total" data-embeddable><div class="lab">한국 양자 ODA (2025)</div><div class="num" data-draw="v" data-source="trend" data-field="KOR" data-where="year=2025" data-fmt="usd">—</div><div class="cmp">2016년 대비 <span data-draw="v" data-source="kor_growth" data-fmt="chg">—</span></div></div>
+<div class="card kpi" id="kpi-share" data-embeddable><div class="lab">DAC 전체 대비 한국 비중 (2025)</div><div class="num" data-draw="v" data-source="trend" data-field="kor_share_pct" data-where="year=2025" data-fmt="pct">—</div><div class="cmp">2016년 <span data-draw="v" data-source="trend" data-field="kor_share_pct" data-where="year=2016" data-fmt="pct">—</span></div></div>
+<div class="card kpi" id="kpi-asia" data-embeddable><div class="lab">아시아 비중 (2023–25, 지역 특정분 기준)</div><div class="num" data-draw="v" data-source="region_share" data-field="아시아" data-where="code=KOR" data-fmt="pct">—</div><div class="cmp">DAC 전체 <span data-draw="v" data-source="region_share" data-field="아시아" data-where="code=DAC" data-fmt="pct">—</span></div></div>
+<div class="card kpi" id="kpi-transport" data-embeddable><div class="lab">교통·물류 비중 (2023–25)</div><div class="num" data-draw="v" data-source="sector_cmp" data-field="KOR" data-where="code=210" data-fmt="pct">—</div><div class="cmp">DAC 전체 <span data-draw="v" data-source="sector_cmp" data-field="DAC" data-where="code=210" data-fmt="pct">—</span></div></div>
+</section>
+
+<section id="trend">
+<h2>1. 10년 사이 두 배 넘게 커진 한국 ODA</h2>
+<p class="sub">양자 ODA 총지출, 백만 USD(2024년 불변)</p>
+<div class="grid2">
+<div class="card" id="trend-abs" data-embeddable><div class="legend"><span><i data-c="0"></i>한국</span></div><div class="chart" data-draw="trendAbs" data-source="trend"></div></div>
+<div class="card" id="trend-share" data-embeddable><div class="legend"><span><i data-c="0"></i>DAC 전체 대비 한국 비중(%)</span></div><div class="chart" data-draw="trendShare" data-source="trend"></div></div>
+</div>
+<p class="note">2025년 한국 비중이 크게 오른 데는 한국의 증가뿐 아니라 미국 지출이 2024년 <span data-draw="v" data-source="trend" data-field="USA" data-where="year=2024" data-fmt="usd">—</span>에서 2025년 <span data-draw="v" data-source="trend" data-field="USA" data-where="year=2025" data-fmt="usd">—</span>로 줄어든 영향이 큽니다.</p>
+</section>
+
+<section id="countries">
+<h2>2. 주요 수원국: 베트남 중심에서 다극화</h2>
+<p class="sub">한국 양자 ODA 상위 15개국, 3개년 연평균 백만 USD(2024년 불변). ○ 2016–18 → ● 2023–25</p>
+<div class="card" id="top-recip" data-embeddable><div class="legend"><span><i style="background:var(--cds-chart-muted)"></i>2016–18 평균</span><span><i data-c="0"></i>2023–25 평균</span></div><div class="chart tall" data-draw="dumbbell" data-source="kor_top"></div></div>
+<p class="note">상위 10개국 집중도는 두 기간 모두 국가 배분액의 약 47%로 같지만, 1위가 베트남에서 캄보디아·방글라데시로 바뀌고 우크라이나·이집트·모로코가 새로 올라왔습니다.</p>
+</section>
+
+<section id="regions">
+<h2>3. 지역 배분: 아시아·중남미 비중이 높고 아프리카·유럽은 낮음</h2>
+<p class="sub">2023–25 합계 기준 %. 지역 비중은 지역이 특정된 지원액 대비, 최빈국·취약국은 소득군이 특정된 지원액 대비.</p>
+<div class="card tw" id="region-table" data-embeddable>
+<table data-source="region_share" data-row-key="code">
+<thead><tr><th data-field="donor">공여국</th><th data-field="아시아">아시아</th><th data-field="아프리카">아프리카</th><th data-field="중남미">중남미</th><th data-field="유럽">유럽</th><th data-field="오세아니아">오세아니아</th><th data-field="최빈국(LDC)">최빈국</th><th data-field="취약국">취약국</th><th data-field="지역 미배분">지역 미배분</th></tr></thead>
+<tbody data-draw="regionRows"></tbody>
+</table>
+</div>
+</section>
+
+<section id="sectors">
+<h2>4. 분야: 한국이 강한 곳과 비어 있는 곳</h2>
+<p class="sub">한국 분야 비중 − DAC 전체 분야 비중(%p), 2023–25. 공여국 내 비용(행정비·난민비용) 제외. 오른쪽은 한국이 상대적으로 많이, 왼쪽은 적게 지원하는 분야.</p>
+<div class="card" id="sector-gap" data-embeddable><div class="legend"><span><i data-c="0"></i>한국이 더 높음</span><span><i data-c="1"></i>DAC 전체가 더 높음</span></div><div class="chart tall" data-draw="sectorGap" data-source="sector_cmp"></div></div>
+<div class="card tw" id="sector-table" data-embeddable style="margin-top:var(--cds-gap-md)">
+<table data-source="sector_cmp" data-row-key="code">
+<thead><tr><th data-field="sector">분야</th><th data-field="KOR_2016_18">한국 16–18</th><th data-field="KOR">한국 23–25</th><th data-field="DAC">DAC</th><th data-field="JPN">일본</th><th data-field="USA">미국</th><th data-field="DEU">독일</th><th data-field="GBR">영국</th><th data-field="FRA">프랑스</th><th data-field="rca">특화지수</th><th data-field="kor_of_dac_pct">DAC 내 한국 몫</th></tr></thead>
+<tbody data-draw="sectorRows"></tbody>
+</table>
+<p class="note">특화지수 = 한국 비중 ÷ DAC 비중. 1보다 크면 한국이 상대적으로 집중하는 분야. 단위 %.</p>
+</div>
+</section>
+
+<section id="position">
+<h2>5. 한국이 '큰 손'인 나라들</h2>
+<p class="sub">DAC 전체 지원액 중 한국 몫(%), 2023–25 연평균. DAC 지원이 연 5천만 달러 이상인 나라만.</p>
+<div class="card" id="kor-share-country" data-embeddable><div class="chart tall" data-draw="posBars" data-source="country_pos"></div></div>
+</section>
+
+<section id="cuts">
+<h2>6. 2025년 원조 축소가 남긴 공백</h2>
+<p class="sub">DAC 전체 분야별 지출 변화율(%), 2024→2025. 막대 옆 숫자는 2024년 그 분야에서 미국이 차지한 비중.</p>
+<div class="card" id="sector-cut" data-embeddable><div class="legend"><span><i data-c="1"></i>DAC 전체 변화율</span></div><div class="chart" data-draw="cutBars" data-source="sector_cut"></div></div>
+<h2 style="margin-top:var(--cds-gap-lg)">한국 주요 협력국에서 미국 지원이 줄어든 분야</h2>
+<p class="sub">한국 상위 12개 협력국 중 미국 지원이 2024→2025 1,500만 달러 이상 준 분야(사회·거버넌스·인도적 분야), 백만 USD(2024년 불변)</p>
+<div class="card tw" id="partner-gap" data-embeddable>
+<table data-source="partner_gap" data-row-key="key">
+<thead><tr><th data-field="country">국가</th><th data-field="sector">분야</th><th data-field="usa_change">미국 증감</th><th data-field="dac_change">DAC 전체 증감</th><th data-field="dac_2024">DAC 2024</th><th data-field="dac_2025">DAC 2025</th><th data-field="kor_2025">한국 2025</th></tr></thead>
+<tbody data-draw="gapRows"></tbody>
+</table>
+</div>
+</section>
+
+<section id="insights">
+<h2>7. 사업 기획 인사이트</h2>
+<p class="sub"><span class="tag fact">데이터</span> 표시는 위 수치로 확인되는 사실, <span class="tag">추정</span> 표시는 수치를 바탕으로 한 해석·제안입니다.</p>
+<div class="ins">
+<div class="card" id="ins-1"><h3>① 인구·생식보건과 모자보건은 한국이 거의 비워 둔 분야이고, 지금 공백이 가장 큽니다 <span class="tag fact">데이터</span><span class="tag">추정</span></h3><p>한국의 인구·생식보건 비중은 <span data-draw="v" data-source="sector_cmp" data-field="KOR" data-where="code=130" data-fmt="pct">—</span>로 DAC 전체(<span data-draw="v" data-source="sector_cmp" data-field="DAC" data-where="code=130" data-fmt="pct">—</span>)의 일곱 분의 일 수준입니다. 이 분야 DAC 지출은 2025년 <span data-draw="v" data-source="sector_cut" data-field="change_pct" data-where="code=130" data-fmt="chg">—</span> 줄었고, 2024년 미국 몫이 <span data-draw="v" data-source="sector_cut" data-field="usa_share_2024_pct" data-where="code=130" data-fmt="pct">—</span>였습니다. 탄자니아·에티오피아처럼 한국이 이미 보건사업을 하는 나라에서 감소가 큽니다. 기존 보건 사업에 모자보건·가족계획 요소를 붙이는 방식이 진입 비용이 낮을 것으로 봅니다.</p></div>
+<div class="card" id="ins-2"><h3>② 거버넌스(공공행정·시민사회)는 비중이 낮지만 디지털 정부로 들어갈 수 있습니다 <span class="tag fact">데이터</span><span class="tag">추정</span></h3><p>한국의 공공행정·시민사회 비중은 <span data-draw="v" data-source="sector_cmp" data-field="KOR" data-where="code=151" data-fmt="pct">—</span>로 DAC(<span data-draw="v" data-source="sector_cmp" data-field="DAC" data-where="code=151" data-fmt="pct">—</span>)보다 낮고, 이 분야 DAC 지출은 2025년 <span data-draw="v" data-source="sector_cut" data-field="change_pct" data-where="code=151" data-fmt="chg">—</span> 줄었습니다. 반면 통신(ICT)은 특화지수가 <span data-draw="v" data-source="sector_cmp" data-field="rca" data-where="code=220" data-fmt="x">—</span>로 한국의 대표 강점입니다. 전자정부·행정 디지털화처럼 ICT 강점과 거버넌스 수요가 겹치는 사업이 비교우위를 살리는 길로 보입니다. 콜롬비아는 이미 한국이 이 분야에 크게 지원하는 사례입니다.</p></div>
+<div class="card" id="ins-3"><h3>③ 한국이 상위 공여국인 나라에서는 공여국 조정을 주도할 수 있습니다 <span class="tag fact">데이터</span><span class="tag">추정</span></h3><p>몽골에서 한국은 DAC 전체 지원의 <span data-draw="v" data-source="country_pos" data-field="kor_share_pct" data-where="code=MNG" data-fmt="pct">—</span>, 파라과이 <span data-draw="v" data-source="country_pos" data-field="kor_share_pct" data-where="code=PRY" data-fmt="pct">—</span>, 라오스 <span data-draw="v" data-source="country_pos" data-field="kor_share_pct" data-where="code=LAO" data-fmt="pct">—</span>, 캄보디아 <span data-draw="v" data-source="country_pos" data-field="kor_share_pct" data-where="code=KHM" data-fmt="pct">—</span>를 차지합니다. 이런 나라에서는 분야별 공여국 협의체 의장 역할, 수원국 정부와의 공동 성과지표 설정, 다른 공여국과의 공동 평가 같은 '리더 공여국' 방식의 기획이 효과적일 것으로 봅니다. 반대로 인도네시아·방글라데시처럼 지원액은 크지만 몫이 작은 나라에서는 특화 분야 하나에 집중하는 편이 존재감을 높입니다.</p></div>
+<div class="card" id="ins-4"><h3>④ 인도적 지원은 커졌지만 재난예방·재건 연계는 약합니다 <span class="tag fact">데이터</span><span class="tag">추정</span></h3><p>한국 긴급구호 비중은 2016–18년 <span data-draw="v" data-source="sector_cmp" data-field="KOR_2016_18" data-where="code=720" data-fmt="pct">—</span>에서 2023–25년 <span data-draw="v" data-source="sector_cmp" data-field="KOR" data-where="code=720" data-fmt="pct">—</span>로 늘었습니다(우크라이나 지원 영향이 큼). 그러나 재난예방(DRR)은 <span data-draw="v" data-source="sector_cmp" data-field="KOR" data-where="code=740" data-fmt="pct">—</span>, 재건·복구는 <span data-draw="v" data-source="sector_cmp" data-field="KOR" data-where="code=730" data-fmt="pct">—</span>로 DAC 평균에 못 미칩니다. 긴급구호에서 재건·개발로 이어지는 '인도적-개발-평화 연계(HDP Nexus)' 사업 설계와, 기후 재난이 잦은 아시아 협력국의 DRR 사업이 공백을 메울 후보입니다.</p></div>
+<div class="card" id="ins-5"><h3>⑤ 금융서비스·예산지원 같은 프로그램형 수단은 사실상 쓰지 않습니다 <span class="tag fact">데이터</span><span class="tag">추정</span></h3><p>한국의 금융서비스 비중은 <span data-draw="v" data-source="sector_cmp" data-field="KOR" data-where="code=240" data-fmt="pct">—</span>(DAC <span data-draw="v" data-source="sector_cmp" data-field="DAC" data-where="code=240" data-fmt="pct">—</span>), 일반예산지원은 <span data-draw="v" data-source="sector_cmp" data-field="KOR" data-where="code=510" data-fmt="pct">—</span>입니다. 프로젝트형 위주는 성과 관리가 쉬운 대신 수원국 시스템 활용과 규모 확장에 한계가 있습니다. 소상공인 금융·디지털 결제처럼 한국 경험이 있는 분야에서 시범적인 프로그램형·혼합금융 사업을 검토할 만합니다.</p></div>
+</div>
+</section>
+
+<p class="sub">자료: OECD (2026), Creditor Reporting System (CRS), <a href="https://data-explorer.oecd.org/">OECD Data Explorer</a>, 2026년 12월 27일 내려받아 집계·가공. OECD의 공식 견해가 아닙니다.</p>
+<details id="method">
+<summary>방법과 한계</summary>
+<p>데이터: OECD Creditor Reporting System(CRS) 데이터셋(DSD_CRS@DF_CRS 1.8)을 OECD SDMX API로 2026년 12월 27일 내려받았습니다. 측정치는 ODA(측정 코드 100), 총지출(gross disbursements), 2024년 불변 USD 백만 단위, 모든 경로·지원형태 합계입니다. 수원국은 '개발도상국 전체'(DPGC) 기준이며, 다자기구 핵심기여(코어 출연)는 포함하지 않는 양자 흐름입니다.</p>
+<p>비교 기간: 연도별 변동이 큰 차관·대형 사업의 영향을 줄이려고 3개년 평균(2016–18 vs 2023–25)을 썼습니다. 2025년 수치는 최신 보고분이라 이후 수정될 수 있고, 특히 미국 수치는 변동 가능성이 큽니다.</p>
+<p>분야 비중: 공여국 내 비용(행정비 910, 자국 내 난민비용 930)은 DAC 일부 국가에서 비중이 커서 분모에서 뺐습니다. 지역·소득군 비중은 지역이나 소득군이 특정된 지원액 대비입니다.</p>
+<p>한계: 금액 기준이라 성과나 효과를 보여주지 않습니다. 수원국 인구·빈곤 같은 필요도 지표, 다자 경유 지원, 기후·성평등 마커는 반영하지 않았습니다. 인사이트의 '추정' 부분은 수치에서 도출한 해석이며, 한국 정부의 국별협력전략(CPS) 중점협력국 목록이나 현지 수요조사로 검증이 필요합니다.</p>
+</details>
+</div>
+</main>
+<script src="../assets/d3.min.js"></script>
+<script>window.DASH_SOURCES={country_pos:'data/country_pos.json',kor_top:'data/kor_top.json',partner_gap:'data/partner_gap.json',region_share:'data/region_share.json',sector_cmp:'data/sector_cmp.json',sector_cut:'data/sector_cut.json',trend:'data/trend.json'};</script>
+<script src="../assets/dash.js"></script>
+<script>
+window.odaRows = function (id) {
+  const d = dash.data(id);
+  if (d.status !== 'ok') return null;
+  return Array.isArray(d.data) ? d.data : (d.data && d.data.rows) || [];
+};
+window.odaFmt = function (v, f) {
+  if (v == null || isNaN(+v)) return '—';
+  v = +v;
+  if (f === 'usd') return v >= 1000 ? '$' + d3.format(',.2f')(v / 1000) + 'B' : '$' + d3.format(',.0f')(v) + 'M';
+  if (f === 'pct') return d3.format('.1f')(v) + '%';
+  if (f === 'chg') return (v > 0 ? '+' : '') + d3.format('.1f')(v) + '%';
+  if (f === 'x') return d3.format('.1f')(v) + '배';
+  if (f === 'm') return d3.format(',.1f')(v);
+  return String(v);
+};
+window.odaTip = function (box) {
+  let t = box.querySelector(':scope > .tip');
+  if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; box.appendChild(t); }
+  return {
+    show(ev, lines) {
+      t.replaceChildren(...lines.map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); e.textContent = l; return e; }));
+      t.hidden = false;
+      const r = box.getBoundingClientRect();
+      let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+      if (x + t.offsetWidth > r.width) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 12);
+      t.style.left = x + 'px'; t.style.top = y + 'px';
+    },
+    hide() { t.hidden = true; }
+  };
+};
+document.querySelectorAll('.oda i[data-c]').forEach((i) => { i.style.background = dash.colors[+i.dataset.c]; });
+dash.calc('kor_growth', {
+  inputs: ['trend'],
+  title: '한국 양자 ODA 증가율 2016→2025',
+  description: '2025년 한국 지출 ÷ 2016년 한국 지출 − 1 (%)',
+  fn: (trend) => {
+    const rows = Array.isArray(trend) ? trend : (trend && trend.rows) || [];
+    const a = rows.find((r) => +r.year === 2016), b = rows.find((r) => +r.year === 2025);
+    return a && b ? Math.round((b.KOR / a.KOR - 1) * 1000) / 10 : null;
+  }
+});
+dash.draw('v', (el) => {
+  const id = el.dataset.source, f = el.dataset.fmt;
+  const d = dash.data(id);
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  let v;
+  if (!el.dataset.field) v = d.data;
+  else {
+    const rows = Array.isArray(d.data) ? d.data : (d.data && d.data.rows) || [];
+    const [k, val] = (el.dataset.where || '').split('=').map(decodeURIComponent);
+    const row = rows.find((r) => String(r[k]) === val);
+    v = row ? row[el.dataset.field] : null;
+  }
+  el.textContent = odaFmt(v, f);
+});
+</script>
+
+<script>
+function odaSvg(el, h) {
+  el.querySelectorAll('svg').forEach((s) => s.remove());
+  const w = Math.max(280, el.clientWidth);
+  const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img');
+  return { svg, w };
+}
+function odaLine(el, key, fmt, label) {
+  const rows = odaRows('trend');
+  if (!rows) { el.querySelectorAll('svg').forEach((s) => s.remove()); return; }
+  const h = 260, m = { t: 16, r: 16, b: 28, l: 52 };
+  const { svg, w } = odaSvg(el, h);
+  svg.attr('aria-label', label);
+  const x = d3.scaleLinear().domain(d3.extent(rows, (r) => +r.year)).range([m.l, w - m.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r[key]) * 1.15]).nice().range([h - m.b, m.t]);
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.min(10, w / 60)).tickFormat(d3.format('d'))).call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)')).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-axis)'));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat((v) => fmt(v))).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+  const line = d3.line().x((r) => x(+r.year)).y((r) => y(+r[key]));
+  svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2).attr('d', line);
+  svg.selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(+r.year)).attr('cy', (r) => y(+r[key])).attr('r', 4).style('fill', dash.colors[0]).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  const last = rows[rows.length - 1], first = rows[0];
+  [first, last].forEach((r) => svg.append('text').attr('class', 'lbl').attr('x', x(+r.year)).attr('y', y(+r[key]) - 10).attr('text-anchor', r === first ? 'start' : 'end').text(fmt(+r[key])));
+  const tip = odaTip(el);
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', w - m.l - m.r).attr('height', h - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => { const yr = Math.round(x.invert(d3.pointer(ev)[0])); const r = rows.find((d) => +d.year === yr); if (r) tip.show(ev, [String(yr), label + ': ' + fmt(+r[key])]); })
+    .on('pointerleave', () => tip.hide());
+}
+dash.draw('trendAbs', (el) => odaLine(el, 'KOR', (v) => '$' + d3.format(',.0f')(v) + 'M', '한국 양자 ODA'));
+dash.draw('trendShare', (el) => odaLine(el, 'kor_share_pct', (v) => d3.format('.1f')(v) + '%', 'DAC 대비 한국 비중'));
+
+dash.draw('dumbbell', (el) => {
+  const rows = odaRows('kor_top');
+  if (!rows) { el.querySelectorAll('svg').forEach((s) => s.remove()); return; }
+  const rh = 26, m = { t: 8, r: 56, b: 28, l: 92 }, h = m.t + m.b + rh * rows.length;
+  const { svg, w } = odaSvg(el, h);
+  svg.attr('aria-label', '한국 상위 15개 수원국의 2016–18 대비 2023–25 연평균 지원액');
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.avg_2016_18, r.avg_2023_25)) * 1.05]).nice().range([m.l, w - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.code)).range([m.t, h - m.b]).padding(0.3);
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(w / 110))).tickSize(-(h - m.t - m.b)).tickFormat((v) => '$' + v + 'M')).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+  const g = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row').attr('transform', (r) => `translate(0,${y(r.code) + y.bandwidth() / 2})`);
+  g.append('text').attr('class', 'lbl').attr('x', m.l - 8).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.country);
+  g.append('line').attr('x1', (r) => x(r.avg_2016_18)).attr('x2', (r) => x(r.avg_2023_25)).attr('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 2);
+  g.append('circle').attr('cx', (r) => x(r.avg_2016_18)).attr('r', 5).attr('fill', 'var(--color-panel)').style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 2);
+  g.append('circle').attr('cx', (r) => x(r.avg_2023_25)).attr('r', 5).style('fill', dash.colors[0]).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  g.append('text').attr('x', (r) => x(Math.max(r.avg_2016_18, r.avg_2023_25)) + 10).attr('dy', '0.35em').text((r) => d3.format(',.0f')(r.avg_2023_25));
+  const tip = odaTip(el);
+  g.append('rect').attr('x', 0).attr('y', -rh / 2).attr('width', w).attr('height', rh).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => tip.show(ev, [r.country, '2016–18: $' + odaFmt(r.avg_2016_18, 'm') + 'M', '2023–25: $' + odaFmt(r.avg_2023_25, 'm') + 'M', r.change_pct == null ? '' : '변화: ' + odaFmt(r.change_pct, 'chg')]))
+    .on('pointerleave', () => tip.hide());
+});
+
+function odaTable(el, id, cols, key) {
+  const rows = odaRows(id);
+  if (!rows) { el.replaceChildren(); return; }
+  el.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r[key]);
+    cols.forEach(([c, f]) => { const td = document.createElement('td'); td.textContent = f ? odaFmt(r[c], f) : (r[c] ?? '—'); tr.appendChild(td); });
+    return tr;
+  }));
+}
+dash.draw('regionRows', (el) => odaTable(el, 'region_share', [['donor'], ['아시아', 'm'], ['아프리카', 'm'], ['중남미', 'm'], ['유럽', 'm'], ['오세아니아', 'm'], ['최빈국(LDC)', 'm'], ['취약국', 'm'], ['지역 미배분', 'm']], 'code'));
+dash.draw('sectorRows', (el) => {
+  const rows = odaRows('sector_cmp');
+  if (!rows) { el.replaceChildren(); return; }
+  const sorted = rows.slice().sort((a, b) => b.DAC - a.DAC);
+  el.replaceChildren(...sorted.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.code;
+    [['sector'], ['KOR_2016_18', 'm'], ['KOR', 'm'], ['DAC', 'm'], ['JPN', 'm'], ['USA', 'm'], ['DEU', 'm'], ['GBR', 'm'], ['FRA', 'm'], ['rca', 'm'], ['kor_of_dac_pct', 'm']].forEach(([c, f]) => { const td = document.createElement('td'); td.textContent = f ? odaFmt(r[c], f) : r[c]; tr.appendChild(td); });
+    return tr;
+  }));
+});
+dash.draw('gapRows', (el) => odaTable(el, 'partner_gap', [['country'], ['sector'], ['usa_change', 'm'], ['dac_change', 'm'], ['dac_2024', 'm'], ['dac_2025', 'm'], ['kor_2025', 'm']], 'key'));
+
+dash.draw('sectorGap', (el) => {
+  const all = odaRows('sector_cmp');
+  if (!all) { el.querySelectorAll('svg').forEach((s) => s.remove()); return; }
+  const rows = all.filter((r) => Math.abs(r.gap_pp) >= 0.2).sort((a, b) => a.gap_pp - b.gap_pp);
+  const rh = 24, m = { t: 8, r: 48, b: 28, l: 48 }, lw = 120, h = m.t + m.b + rh * rows.length;
+  const { svg, w } = odaSvg(el, h);
+  svg.attr('aria-label', '분야별 한국 비중과 DAC 비중의 차이(%p)');
+  const ext = d3.max(rows, (r) => Math.abs(r.gap_pp));
+  const x = d3.scaleLinear().domain([-ext, ext]).nice().range([m.l + lw, w - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.code)).range([m.t, h - m.b]).padding(0.25);
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((w - lw) / 80))).tickSize(-(h - m.t - m.b)).tickFormat((v) => (v > 0 ? '+' : '') + v + '%p')).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', h - m.b).attr('stroke', 'var(--cds-chart-reference)');
+  const g = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row').attr('transform', (r) => `translate(0,${y(r.code)})`);
+  g.append('text').attr('class', 'lbl').attr('x', m.l + lw - 8).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.sector);
+  g.append('rect').attr('x', (r) => Math.min(x(0), x(r.gap_pp))).attr('width', (r) => Math.abs(x(r.gap_pp) - x(0))).attr('height', y.bandwidth()).attr('rx', 3).style('fill', (r) => r.gap_pp > 0 ? dash.colors[0] : dash.colors[1]);
+  g.append('text').attr('x', (r) => x(r.gap_pp) + (r.gap_pp > 0 ? 6 : -6)).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', (r) => r.gap_pp > 0 ? 'start' : 'end').text((r) => (r.gap_pp > 0 ? '+' : '') + d3.format('.1f')(r.gap_pp));
+  const tip = odaTip(el);
+  g.append('rect').attr('x', 0).attr('y', -2).attr('width', w).attr('height', rh).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => tip.show(ev, [r.sector, '한국 ' + odaFmt(r.KOR, 'pct') + ' · DAC ' + odaFmt(r.DAC, 'pct'), '일본 ' + odaFmt(r.JPN, 'pct') + ' · 미국 ' + odaFmt(r.USA, 'pct') + ' · 독일 ' + odaFmt(r.DEU, 'pct'), '특화지수 ' + odaFmt(r.rca, 'm')]))
+    .on('pointerleave', () => tip.hide());
+});
+
+dash.draw('posBars', (el) => {
+  const rows = odaRows('country_pos');
+  if (!rows) { el.querySelectorAll('svg').forEach((s) => s.remove()); return; }
+  const rh = 26, m = { t: 8, r: 56, b: 28, l: 92 }, h = m.t + m.b + rh * rows.length;
+  const { svg, w } = odaSvg(el, h);
+  svg.attr('aria-label', 'DAC 전체 지원 중 한국 몫이 큰 상위 15개국');
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.kor_share_pct)]).nice().range([m.l, w - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.code)).range([m.t, h - m.b]).padding(0.25);
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(w / 110))).tickSize(-(h - m.t - m.b)).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+  const g = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row').attr('transform', (r) => `translate(0,${y(r.code)})`);
+  g.append('text').attr('class', 'lbl').attr('x', m.l - 8).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.country);
+  g.append('rect').attr('x', m.l).attr('width', (r) => x(r.kor_share_pct) - m.l).attr('height', y.bandwidth()).attr('rx', 3).style('fill', dash.colors[0]);
+  g.append('text').attr('x', (r) => x(r.kor_share_pct) + 6).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').text((r) => odaFmt(r.kor_share_pct, 'pct'));
+  const tip = odaTip(el);
+  g.append('rect').attr('x', 0).attr('y', -2).attr('width', w).attr('height', rh).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => tip.show(ev, [r.country, '한국 연평균 $' + odaFmt(r.kor, 'm') + 'M', 'DAC 전체 연평균 $' + odaFmt(r.dac, 'm') + 'M', '한국 몫 ' + odaFmt(r.kor_share_pct, 'pct')]))
+    .on('pointerleave', () => tip.hide());
+});
+
+dash.draw('cutBars', (el) => {
+  const rows0 = odaRows('sector_cut');
+  if (!rows0) { el.querySelectorAll('svg').forEach((s) => s.remove()); return; }
+  const rows = rows0.slice().sort((a, b) => a.change_pct - b.change_pct);
+  const rh = 24, m = { t: 8, r: 96, b: 28, l: 48 }, lw = 110, h = m.t + m.b + rh * rows.length;
+  const { svg, w } = odaSvg(el, h);
+  svg.attr('aria-label', 'DAC 전체 분야별 지출 변화율 2024→2025');
+  const lo = Math.min(0, d3.min(rows, (r) => r.change_pct)), hi = Math.max(0, d3.max(rows, (r) => r.change_pct));
+  const x = d3.scaleLinear().domain([lo, hi]).nice().range([m.l + lw, w - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.code)).range([m.t, h - m.b]).padding(0.25);
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((w - lw) / 80))).tickSize(-(h - m.t - m.b)).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', h - m.b).attr('stroke', 'var(--cds-chart-reference)');
+  const g = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row').attr('transform', (r) => `translate(0,${y(r.code)})`);
+  g.append('text').attr('class', 'lbl').attr('x', m.l + lw - 8).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.sector);
+  g.append('rect').attr('x', (r) => Math.min(x(0), x(r.change_pct))).attr('width', (r) => Math.abs(x(r.change_pct) - x(0))).attr('height', y.bandwidth()).attr('rx', 3).style('fill', (r) => r.code === '1000' ? 'var(--cds-chart-muted)' : dash.colors[1]);
+  g.append('text').attr('x', w - m.r + 8).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').text((r) => odaFmt(r.change_pct, 'chg') + ' · 美 ' + d3.format('.0f')(r.usa_share_2024_pct) + '%');
+  const tip = odaTip(el);
+  g.append('rect').attr('x', 0).attr('y', -2).attr('width', w).attr('height', rh).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => tip.show(ev, [r.sector, 'DAC 2024 $' + odaFmt(r.dac_2024, 'm') + 'M → 2025 $' + odaFmt(r.dac_2025, 'm') + 'M', '변화 ' + odaFmt(r.change_pct, 'chg'), '2024 미국 몫 ' + odaFmt(r.usa_share_2024_pct, 'pct') + ' · 미국 증감 $' + odaFmt(r.usa_change, 'm') + 'M', '한국 2025 $' + odaFmt(r.kor_2025, 'm') + 'M']))
+    .on('pointerleave', () => tip.hide());
+});
+</script>
+</body>
+</html>
