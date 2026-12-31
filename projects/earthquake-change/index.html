@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping Earthquake Change in Antakya, 2023 | Seungkyum Kim</title>
+<meta name="description" content="Sentinel-1 radar change mapping of Antakya, Türkiye, after the February 2023 earthquakes, checked against Copernicus damage grades">
+<script>
+{const s=localStorage.getItem('pref-theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}
+</script>
+<link rel="stylesheet" href="../assets/project.css">
+<style>
+.eq{display:flex;flex-direction:column;gap:var(--cds-gap-xl);max-width:1000px;margin:0 auto;word-break:normal}
+.eq h1{font-size:var(--cds-font-size-title);line-height:1.2;margin:0}
+.eq h2{font-size:var(--cds-font-size-heading);margin:0 0 var(--cds-gap-sm)}
+.eq p{margin:0 0 12px;max-width:72ch}.eq .lead{margin-top:12px;font-size:18px}
+.eq .sub,.eq figcaption,.eq details{color:var(--color-fg-muted);font-size:14px}
+.eq .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.eq .seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.eq button{font:inherit;font-size:14px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+.eq button[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
+.eq button:focus-visible{outline:2px solid var(--c0);outline-offset:2px}
+.eq .view{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin:0}
+.eq .view img{display:block;width:100%;height:auto;border-radius:8px}
+.eq .view h3{margin:0 0 8px;font-size:17px;color:var(--color-fg)}
+.eq .scale{height:12px;border-radius:3px;margin-top:16px}.eq .ends{display:flex;justify-content:space-between;font-size:13px}
+.eq .key{display:flex;align-items:center;gap:8px;margin-top:6px}.eq .key i{width:14px;height:14px;border-radius:3px;flex:none}
+.eq table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.eq th,.eq td{padding:9px 8px;border-bottom:1px solid var(--color-border-line);text-align:left}
+.eq th{color:var(--color-fg-muted);font-size:13px}.eq .n{text-align:right;white-space:nowrap}
+.eq .bar{width:44%}.eq .bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--c0)}
+.eq .tw{overflow-x:auto}.eq li{margin-bottom:8px;max-width:70ch}.eq ul,.eq ol{margin:0;padding-left:22px}
+.eq details summary{cursor:pointer;color:var(--color-fg)}.eq details p{margin-top:10px}
+@media(max-width:720px){.eq .view{grid-template-columns:1fr}.eq .bar{width:30%}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../../#projects">← Seungkyum Kim, Projects</a></nav>
+<main>
+<div class="eq">
+<header>
+<h1>Mapping earthquake change in Antakya with satellite radar</h1>
+<p class="lead">After the 6 February 2023 earthquakes, free Sentinel-1 radar images show a sharp change across central Antakya, Türkiye. When I checked the map against expert damage grades, it could barely tell damaged building blocks from undamaged ones. It shows where to look first, not which buildings fell.</p>
+<p class="sub">Study area: 20 × 20 km around Antakya. Image pair: 28 January and 9 February 2023. Baseline: 28 image pairs from the year before.</p>
+</header>
+
+<section>
+<h2>What changed</h2>
+<div class="card">
+<div class="seg" role="group" aria-label="Map layer">
+<button data-k="before" aria-pressed="true">Usual similarity</button><button data-k="after" aria-pressed="false">Across the earthquake</button><button data-k="anomaly" aria-pressed="false">Unusual change</button><button data-k="buildings" aria-pressed="false">Buildings</button>
+</div>
+<figure class="view"><img id="map" src="img/before.png" width="1002" height="1002" alt="">
+<figcaption id="cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>How it works</h2>
+<ol>
+<li><b>Measure similarity.</b> Coherence scores how alike two radar images of the same spot are, from 0 to 1. Collapsed buildings lower it, but so do growing crops, rain and moved vehicles.</li>
+<li><b>Learn what is normal.</b> For each 40 m cell, I took the average and the usual spread of coherence over 28 pre-earthquake pairs.</li>
+<li><b>Flag unusual drops.</b> A cell is flagged when its coherence falls more than three times its usual spread below its own average.</li>
+<li><b>Check the result.</b> I compared the flags with Copernicus Emergency Management Service damage grades for 3,689 building blocks.</li>
+</ol>
+</section>
+
+<section>
+<h2>Does it find damage?</h2>
+<p>It flagged 96% of the blocks graded damaged or destroyed. It also flagged 87% of the blocks with no visible damage, so a flag says little about any one block. The overall separation score (AUC) is 0.56, where 0.5 is a coin toss and 1.0 is perfect.</p>
+<div class="card tw">
+<table>
+<thead><tr><th>Copernicus grade</th><th class="n">Blocks</th><th class="bar">Share flagged by the radar map</th><th class="n">%</th></tr></thead>
+<tbody>
+<tr><td>No visible damage</td><td class="n">3,295</td><td class="bar"><i style="width:87.2%"></i></td><td class="n">87.2</td></tr>
+<tr><td>Possibly damaged</td><td class="n">114</td><td class="bar"><i style="width:93.9%"></i></td><td class="n">93.9</td></tr>
+<tr><td>Damaged</td><td class="n">212</td><td class="bar"><i style="width:95.8%"></i></td><td class="n">95.8</td></tr>
+<tr><td>Destroyed</td><td class="n">68</td><td class="bar"><i style="width:97.1%"></i></td><td class="n">97.1</td></tr>
+</tbody></table>
+</div>
+<p class="sub" style="margin-top:12px">Copernicus grades come from looking down at satellite images, so they can miss damage to walls and lower floors. Some "false" flags may be real damage.</p>
+<p>I then tested four other ways of scoring change. The simplest, coherence across the earthquake with no baseline, did best: AUC 0.64 by block and 0.73 on a 400 m grid, against 0.57 and 0.61 for the baseline method in the same test. A likely reason: city blocks are so steady in normal times that almost any disturbance there counts as extreme.</p>
+</section>
+
+<section>
+<h2>Buildings and facilities inside the flagged area</h2>
+<p>Of 80,023 buildings assessed, 52,644 (66%) sit mostly in flagged cells. So do 77 of 88 mapped facilities, including 21 of 23 schools and all six hospitals. Given the false-flag rate above, these are counts of places exposed to unusual change. They are not damage estimates.</p>
+</section>
+
+<section>
+<h2>How I would use it</h2>
+<ul>
+<li><b>Suitable:</b> scanning a wide area quickly, and choosing which neighbourhoods to check first with high-resolution images or field teams.</li>
+<li><b>Not suitable:</b> counting collapsed buildings, or deciding whether a given school or hospital is safe.</li>
+<li><b>Next steps:</b> add the two other satellite tracks that cover the city, repeat the map every 12 days, and overlay roads.</li>
+</ul>
+</section>
+
+<details><summary>Data and method notes</summary>
+<p>Radar: Copernicus Sentinel-1 data (2022–2023), track ASCENDING_14, processed to coherence with ASF HyP3. Damage grades: Copernicus EMS, activation EMSR648, area 11. Buildings: Microsoft Building Footprints. Facilities: © OpenStreetMap contributors, as mapped on 5 February 2023; coverage is incomplete.</p>
+<p>AUC treats damaged and destroyed blocks as positive and blocks with no visible damage as negative; "possibly damaged" blocks are left out. The five scoring methods were chosen and tested on the same city, so the best one still needs testing elsewhere. A building counts as flagged when at least half of its footprint is in flagged cells. The map leaves out 0.8% of cells, mostly water and other places where coherence is always too low to judge.</p>
+<p>The approach follows the World Bank's Alternative Data for Crisis guide. Analysis in Python on Kaggle.</p>
+</details>
+</div>
+</main>
+<script>
+const blue='linear-gradient(90deg,#0d366b,#256abf,#6da7ec,#cde2fb)',blueR='linear-gradient(90deg,#cde2fb,#6da7ec,#256abf,#0d366b)';
+const ramp=(g,a,b)=>`<div class="scale" style="background:${g}"></div><div class="ends"><span>${a}</span><span>${b}</span></div>`;
+const key=(c,t)=>`<div class="key"><i style="background:${c}"></i>${t}</div>`;
+const L={
+before:['Usual similarity','Average coherence over the year before the earthquakes. The city is pale: its buildings looked almost the same in every image. The median is 0.72.',ramp(blue,'0 changed','1 the same'),'Average radar coherence before the earthquake; the city centre is pale, meaning stable'],
+after:['Across the earthquake','Coherence between 28 January and 9 February. A wide dark band now covers the centre and north, including the city. The median falls to 0.37.',ramp(blue,'0 changed','1 the same'),'Radar coherence across the earthquake; a dark band covers the city and the north'],
+anomaly:['Unusual change','Cells that dropped far below their own normal range. The strongest class covers 101.5 km², a quarter of the area, and is densest in the city.',key('#be2823','More than 3× the usual spread')+key('#f0a53c','2.5 to 3×')+key('#c9c9c9','Within the usual range'),'Cells with unusual change in red, concentrated in central Antakya'],
+buildings:['Buildings','Share of buildings that sit mostly in flagged cells, per 400 m square. Squares with fewer than five buildings are left blank.',ramp(blueR,'0%','100%'),'Share of buildings in flagged cells per 400 metre square, highest in the city centre']};
+const img=document.getElementById('map'),cap=document.getElementById('cap'),bs=document.querySelectorAll('.seg button');
+function show(k){const [t,d,l,a]=L[k];img.src=`img/${k}.png`;img.alt=a;cap.innerHTML=`<h3>${t}</h3><p>${d}</p>${l}<p style="margin-top:16px">North is up. The map is 20 km wide.</p>`;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+bs.forEach(b=>b.onclick=()=>show(b.dataset.k));show('before');
+</script>
+</body>
+</html>

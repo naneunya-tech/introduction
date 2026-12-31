@@ -5,6 +5,7 @@ Personal portfolio site of Seungkyum Kim, served with GitHub Pages: https://nane
 - `index.html`: home page
 - `projects/oda-report/`: Korea's ODA flows, 2016–2025
 - `projects/migration-map/`: global migration flows, 2019–2022
+- `projects/earthquake-change/`: radar change map of Antakya after the February 2023 earthquakes
 - `projects/assets/`: shared style, small data runtime (`dash.js`) and D3
 
 To preview locally, run `python -m http.server` in this folder and open http://localhost:8000.
@@ -14,3 +15,7 @@ To preview locally, run `python -m http.server` in this folder and open http://l
 - OECD, Creditor Reporting System (CRS), accessed 27 December 2026. Aggregated from the original under the [OECD terms](https://www.oecd.org/en/about/terms-conditions.html).
 - Data for Good at Meta, [International Migration Flows](https://data.humdata.org/dataset/international-migration-flows), CC BY. Aggregated from the original.
 - Country borders: [Natural Earth](https://www.naturalearthdata.com/), public domain.
+- Copernicus Sentinel-1 data (2022–2023), processed with [ASF HyP3](https://hyp3-docs.asf.alaska.edu/).
+- Damage grades: Copernicus Emergency Management Service, [EMSR648](https://mapping.emergency.copernicus.eu/activations/EMSR648/).
+- [Microsoft Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), ODbL. Aggregated from the original.
+- Facilities: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Counts only.
