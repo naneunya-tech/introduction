@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mapping Earthquake Change in Antakya, 2023 | Seungkyum Kim</title>
 <meta name="description" content="Sentinel-1 radar change mapping of Antakya, Türkiye, after the February 2023 earthquakes, checked against Copernicus damage grades">
-<script>
-{const s=localStorage.getItem('pref-theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}
-</script>
-<link rel="stylesheet" href="../assets/project.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/base.css?v=1">
+<link rel="stylesheet" href="../assets/project.css?v=2">
 <style>
 .eq{display:flex;flex-direction:column;gap:var(--cds-gap-xl);max-width:1000px;margin:0 auto;word-break:normal}
 .eq h1{font-size:var(--cds-font-size-title);line-height:1.2;margin:0}
@@ -16,10 +16,8 @@
 .eq p{margin:0 0 12px;max-width:72ch}.eq .lead{margin-top:12px;font-size:18px}
 .eq .sub,.eq figcaption,.eq details{color:var(--color-fg-muted);font-size:14px}
 .eq .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
-.eq .seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.eq button{font:inherit;font-size:14px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
-.eq button[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
-.eq button:focus-visible{outline:2px solid var(--c0);outline-offset:2px}
+.eq .seg{margin-bottom:20px;max-width:100%}
+@media (max-width:640px){.eq .seg{display:grid;grid-template-columns:1fr 1fr;border-radius:26px}.eq .seg button{padding:6px 8px}}
 .eq .view{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin:0}
 .eq .view img{display:block;width:100%;height:auto;border-radius:8px}
 .eq .view h3{margin:0 0 8px;font-size:17px;color:var(--color-fg)}
@@ -35,7 +33,7 @@
 </style>
 </head>
 <body>
-<nav class="top"><a href="../../#projects">← Seungkyum Kim, Projects</a></nav>
+<nav class="top" aria-label="Back"><a class="glass" href="../../#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>Projects</a></nav>
 <main>
 <div class="eq">
 <header>
