@@ -17,6 +17,8 @@ To preview locally, run `python -m http.server` in this folder and open http://l
 - Country borders: [Natural Earth](https://www.naturalearthdata.com/), public domain.
 - Copernicus Sentinel-1 data (2022–2023), processed with [ASF HyP3](https://hyp3-docs.asf.alaska.edu/).
 - Damage grades: Copernicus Emergency Management Service, [EMSR648](https://mapping.emergency.copernicus.eu/activations/EMSR648/).
+- Before-and-after photos in `projects/earthquake-change/img/` (`riverside-*`, `centre-*`, `oldtown-*`, `mosque-*`): © Maxar Technologies, [Maxar Open Data Program](https://registry.opendata.aws/maxar-open-data/), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (non-commercial use only). Cropped and resized.
+- Wide photo of the study area: contains modified Copernicus Sentinel-2 data (2022).
 - [Microsoft Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), ODbL. Aggregated from the original.
 - Facilities: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Counts only.
 

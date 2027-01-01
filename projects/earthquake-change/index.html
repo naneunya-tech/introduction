@@ -4,115 +4,207 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mapping Earthquake Change in Antakya, 2023 | Seungkyum Kim</title>
-<meta name="description" content="Sentinel-1 radar change mapping of Antakya, Türkiye, after the February 2023 earthquakes, checked against Copernicus damage grades">
+<meta name="description" content="The story of mapping Antakya, Türkiye, with satellite radar after the February 2023 earthquakes, and checking the map against real photos and expert damage grades">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="../assets/base.css?v=1">
 <link rel="stylesheet" href="../assets/project.css?v=2">
 <style>
-.eq{display:flex;flex-direction:column;gap:var(--cds-gap-xl);max-width:1000px;margin:0 auto;word-break:normal}
-.eq h1{font-size:var(--cds-font-size-title);line-height:1.2;margin:0}
-.eq h2{font-size:var(--cds-font-size-heading);margin:0 0 var(--cds-gap-sm)}
-.eq p{margin:0 0 12px;max-width:72ch}.eq .lead{margin-top:12px;font-size:18px}
-.eq .sub,.eq figcaption,.eq details{color:var(--color-fg-muted);font-size:14px}
-.eq .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
-.eq .seg{margin-bottom:20px;max-width:100%}
-@media (max-width:640px){.eq .seg{display:grid;grid-template-columns:1fr 1fr;border-radius:26px}.eq .seg button{padding:6px 8px}}
-.eq .view{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin:0}
-.eq .view img{display:block;width:100%;height:auto;border-radius:8px}
-.eq .view h3{margin:0 0 8px;font-size:17px;color:var(--color-fg)}
-.eq .scale{height:12px;border-radius:3px;margin-top:16px}.eq .ends{display:flex;justify-content:space-between;font-size:13px}
-.eq .key{display:flex;align-items:center;gap:8px;margin-top:6px}.eq .key i{width:14px;height:14px;border-radius:3px;flex:none}
-.eq table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
-.eq th,.eq td{padding:9px 8px;border-bottom:1px solid var(--color-border-line);text-align:left}
-.eq th{color:var(--color-fg-muted);font-size:13px}.eq .n{text-align:right;white-space:nowrap}
-.eq .bar{width:44%}.eq .bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--c0)}
-.eq .tw{overflow-x:auto}.eq li{margin-bottom:8px;max-width:70ch}.eq ul,.eq ol{margin:0;padding-left:22px}
-.eq details summary{cursor:pointer;color:var(--color-fg)}.eq details p{margin-top:10px}
-@media(max-width:720px){.eq .view{grid-template-columns:1fr}.eq .bar{width:30%}}
+.eq{max-width:1000px;word-break:normal;font-size:1.125rem;line-height:1.6}
+.eq h1{font-size:var(--cds-font-size-title);margin:0 0 20px;max-width:18ch}
+.eq h2{font-size:clamp(1.625rem,3.4vw,2.125rem);margin:88px 0 16px}
+.eq h3{font-size:1.375rem;margin:56px 0 12px}
+.eq p{margin:0 0 18px}
+.eq .lead{font-size:1.3125rem;line-height:1.5}
+.eq header,.eq h2,.eq h3,.eq section>p,.eq section>ul,.eq details{max-width:42rem;margin-left:auto;margin-right:auto}
+.eq .by,.eq .cap,.eq figcaption,.eq details{color:var(--color-fg-muted);font-size:.9375rem;line-height:1.5}
+.eq figure{margin:28px 0 32px}.eq .cap,.eq section>figure>figcaption{margin:10px 0 0;max-width:80ch}
+.eq figcaption b,.eq .cap b{color:var(--color-fg)}
+.eq img,.eq svg{display:block;width:100%;height:auto}
+.eq .card{background:var(--color-panel);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.eq .pull{font-size:clamp(1.375rem,3vw,1.75rem);line-height:1.3;font-weight:600;letter-spacing:-.012em;margin:40px auto!important;text-wrap:balance}
+.stack,.cmp,.mp,.area{position:relative;overflow:hidden;border-radius:var(--radius-s)}
+.stack img+img,.cmp .top-img{position:absolute;inset:0;height:100%}
+.cmp{aspect-ratio:4/3}.cmp .top-img{clip-path:inset(0 0 0 var(--p))}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.cmp{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}.cmp img{-webkit-user-drag:none}
+.cmp .bar-h{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5);pointer-events:none}
+.cmp .bar-h::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#000;font:600 20px/42px var(--sans);text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.cmp:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.tag{position:absolute;top:12px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.72);color:#fff;font-size:.875rem;font-weight:600;pointer-events:none}.tag.l{left:12px}.tag.r{right:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}.eq .four figure{margin:0}
+.four figcaption{margin-top:10px}.four figcaption b{display:block;font-size:1.0625rem}.four figcaption>span:last-child{display:block;margin-top:8px}
+.mp{cursor:zoom-in}.mp img{transition:transform .3s}.zoomed .mp{cursor:zoom-out}
+.dot{position:absolute;width:18px;height:18px;margin:-9px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #000;opacity:0;pointer-events:none}.linked .dot{opacity:1}
+.zoom{font:inherit;font-size:.9375rem;font-weight:600;color:var(--on-accent);background:var(--accent-fill);border:0;border-radius:99px;min-height:44px;padding:0 20px;cursor:pointer;display:block;margin:0 auto 20px}
+.scale{display:block;height:10px;border-radius:3px;margin-top:8px}.ends{display:flex;justify-content:space-between;font-size:.8125rem}
+.keys{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:.875rem;color:var(--color-fg-muted)}.keys span{display:inline-flex;align-items:center;gap:6px}.keys i{width:13px;height:13px;border-radius:3px;flex:none}
+.area .sq{position:absolute;left:29.1%;top:18.7%;width:41.8%;height:62.6%;border:3px solid #fff;box-shadow:0 0 0 1.5px #000,0 0 0 2000px rgba(0,0,0,.38)}
+.area b{position:absolute;color:#fff;font-size:clamp(.75rem,2vw,1rem);text-shadow:0 0 4px #000,0 0 8px #000;transform:translate(-50%,0);white-space:nowrap}
+.foot svg{border-radius:var(--radius-s);background:var(--sea)}.foot{--sea:#dfe9f2;--land:#fbfbf9;--edge:#a9adb3;--t:#2b2f36}
+.land{fill:var(--land);stroke:var(--edge);stroke-width:1.5}.sw{fill-opacity:.1;stroke-width:4}.a14{fill:#2a78d6;stroke:#2a78d6;stroke-width:6}.d21{fill:#14866d;stroke:#14866d;stroke-dasharray:14 9}.d94{fill:#8a5cc7;stroke:#8a5cc7;stroke-dasharray:4 8}
+.aoi{fill:#d62828;stroke:#fff;stroke-width:2}.foot text{font:600 25px var(--sans);fill:var(--t);paint-order:stroke;stroke:var(--land);stroke-width:6px}.foot .pl{font-size:21px;font-weight:500;letter-spacing:.06em;opacity:.7}
+@media (prefers-color-scheme:dark){.foot{--sea:#1b2530;--land:#2e3033;--edge:#6c7077;--t:#f2f2f5}}
+.eq table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.eq th,.eq td{padding:9px 8px;border-bottom:1px solid var(--color-border-line);text-align:left}.eq th{color:var(--color-fg-muted);font-size:.8125rem}.eq .n{text-align:right;white-space:nowrap}
+.eq td.bar{width:44%}.eq td.bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--c0)}
+.eq ul{padding-left:22px}.eq li{margin-bottom:10px}.eq details{margin-top:72px}.eq details p{margin:12px 0 0}.eq details summary{color:var(--color-fg)}
+@media (max-width:640px){.two{grid-template-columns:1fr}.four{gap:24px 10px}.four figcaption{font-size:.8125rem}.four figcaption b{font-size:.9375rem}.eq h2{margin-top:64px}.eq td.bar{width:28%}.foot text{font-size:36px}.foot .pl{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.mp img{transition:none}}
 </style>
 </head>
 <body>
 <nav class="top" aria-label="Back"><a class="glass" href="../../#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>Projects</a></nav>
 <main>
-<div class="eq">
+<article class="eq">
 <header>
 <h1>Mapping earthquake change in Antakya with satellite radar</h1>
-<p class="lead">After the 6 February 2023 earthquakes, free Sentinel-1 radar images show a sharp change across central Antakya, Türkiye. When I checked the map against expert damage grades, it could barely tell damaged building blocks from undamaged ones. It shows where to look first, not which buildings fell.</p>
-<p class="sub">Study area: 20 × 20 km around Antakya. Image pair: 28 January and 9 February 2023. Baseline: 28 image pairs from the year before.</p>
+<p class="lead">Early on 6 February 2023, a magnitude 7.8 earthquake hit southern Türkiye and northern Syria. Another, magnitude 7.5, followed nine hours later. I wanted to know whether free satellite radar could show where the city of Antakya had been hurt.</p>
+<p class="lead">My map turned almost the whole city red. This is the story of finding out what that red really meant.</p>
+<p class="by">By Seungkyum Kim</p>
 </header>
 
 <section>
-<h2>What changed</h2>
-<div class="card">
-<div class="seg" role="group" aria-label="Map layer">
-<button data-k="before" aria-pressed="true">Usual similarity</button><button data-k="after" aria-pressed="false">Across the earthquake</button><button data-k="anomaly" aria-pressed="false">Unusual change</button><button data-k="buildings" aria-pressed="false">Buildings</button>
+<h2>A square around a city</h2>
+<p>Every map starts with a decision about where to look. I drew a square of 20 by 20 kilometres with Antakya in the middle. It takes in the dense city, the farmland of the plain to the north-east and the hills on both sides.</p>
+<p>The mix matters. If radar reacts differently to a street, a field and a hillside, I need all three in the picture to notice.</p>
+<figure><div class="area"><img src="img/area.jpg" width="1500" height="1000" alt="Satellite photo of Antakya and its surroundings with the 20 kilometre study square outlined"><i class="sq"></i><b style="left:50%;top:20.5%">Study area, 20 × 20 km</b><b style="left:48%;top:50%">Antakya</b><b style="left:2.5%;top:91%;transform:none">Mediterranean</b></div>
+<figcaption><b>The area of interest.</b> The bright patch in the middle is Antakya. Sentinel-2 photo, 27 October 2022, three months before the earthquakes.</figcaption></figure>
+</section>
+
+<section>
+<h2>Waiting for a satellite to pass</h2>
+<p>The radar comes from Sentinel-1, a European satellite that photographs the ground with radio waves. It works at night and through cloud, which helps in the days after a disaster, and its images are free.</p>
+<p>A satellite does not hover. It flies fixed tracks, and each pass covers a strip about 250 kilometres wide. Three of those tracks cover my square. I found 101 images and 94 of them covered it well enough to use.</p>
+<figure class="foot"><svg viewBox="0 0 1000 620" role="img" aria-label="Map of southern Türkiye and northern Syria. Three large tilted satellite image outlines overlap at Antakya; the 20 km study square is tiny by comparison."><path class="land" d="M-1005,-402L-1039,-396L-1050,-402L-1039,-413L-1012,-421L-1003,-409L-1005,-402ZM1350,-661L1379,-651L1397,-644L1412,-657L1456,-655L1495,-646L1511,-668L1527,-674L1544,-668L1548,-655L1562,-651L1585,-629L1602,-618L1598,-608L1608,-601L1630,-599L1641,-593L1642,-584L1644,-575L1671,-550L1685,-511L1683,-498L1677,-483L1662,-466L1670,-449L1668,-443L1683,-407L1677,-400L1695,-389L1729,-377L1771,-383L1788,-376L1812,-355L1838,-329L1844,-319L1852,-310L1845,-310L1817,-332L1806,-325L1797,-314L1786,-267L1779,-263L1745,-263L1730,-259L1739,-229L1755,-214L1750,-186L1753,-175L1768,-158L1767,-131L1773,-105L1771,-79L1776,-69L1792,-68L1795,-60L1785,-49L1780,-28L1768,-8L1759,17L1761,23L1779,24L1812,49L1817,54L1811,64L1815,83L1814,105L1835,120L1847,133L1842,146L1842,161L1838,158L1820,154L1788,176L1770,192L1765,192L1758,178L1759,150L1752,135L1729,130L1703,146L1679,145L1655,143L1623,130L1589,118L1567,128L1541,118L1536,120L1521,141L1494,163L1479,167L1471,145L1465,135L1450,133L1433,148L1408,158L1350,171L1314,175L1267,167L1229,169L1189,186L1124,220L1073,237L1024,248L986,248L956,246L935,246L923,240L885,214L865,208L847,207L805,225L776,237L732,255L695,252L677,253L664,244L658,233L633,227L615,225L606,244L597,289L612,327L612,332L588,334L573,344L568,376L545,387L538,407L535,407L511,392L498,391L509,376L486,317L497,299L544,252L542,223L523,205L500,216L485,229L464,240L458,253L445,263L423,268L391,255L355,238L335,225L318,222L303,229L258,263L215,312L205,319L165,342L139,349L127,347L76,357L50,357L29,368L-9,357L-33,342L-48,325L-71,291L-88,276L-124,261L-189,225L-206,222L-250,216L-295,212L-306,225L-309,276L-318,291L-321,317L-335,330L-359,317L-382,329L-426,344L-441,345L-492,327L-512,315L-524,300L-527,278L-536,265L-539,246L-550,240L-561,250L-588,244L-623,225L-650,223L-667,246L-680,253L-694,257L-695,250L-683,235L-727,237L-748,248L-767,248L-779,242L-777,235L-753,227L-708,223L-695,220L-685,203L-662,188L-661,182L-677,182L-747,186L-795,184L-809,192L-811,173L-803,163L-792,165L-768,158L-770,141L-788,130L-791,124L-805,122L-815,115L-818,96L-826,75L-838,64L-836,58L-814,51L-811,23L-814,4L-824,2L-858,-11L-867,-11L-877,-26L-897,-38L-912,-28L-950,-45L-956,-53L-948,-69L-936,-69L-935,-83L-944,-105L-942,-116L-923,-118L-911,-105L-908,-92L-909,-79L-898,-64L-894,-77L-870,-69L-833,-77L-827,-84L-853,-84L-862,-90L-873,-105L-885,-133L-880,-139L-862,-146L-847,-167L-861,-175L-868,-173L-877,-180L-877,-190L-871,-199L-871,-210L-897,-242L-892,-252L-877,-267L-862,-285L-864,-291L-874,-293L-927,-285L-947,-278L-983,-276L-985,-295L-976,-312L-977,-351L-973,-374L-953,-379L-927,-413L-888,-451L-847,-451L-830,-460L-806,-462L-798,-447L-776,-436L-738,-437L-720,-447L-738,-466L-732,-471L-717,-471L-698,-468L-697,-464L-708,-447L-703,-445L-653,-451L-602,-447L-585,-449L-544,-449L-538,-454L-550,-464L-561,-466L-577,-475L-552,-494L-538,-498L-468,-509L-417,-514L-424,-518L-491,-528L-506,-535L-527,-552L-538,-565L-532,-597L-523,-605L-497,-606L-406,-591L-341,-601L-271,-578L-205,-584L-189,-593L-173,-623L-77,-674L-45,-700L-9,-715L53,-730L103,-751L118,-755L241,-743L326,-743L364,-762L388,-757L380,-743L382,-730L395,-712L409,-700L448,-682L503,-697L523,-691L542,-644L558,-627L577,-614L592,-612L614,-629L633,-631L665,-616L677,-597L732,-584L783,-578L805,-563L876,-550L903,-552L947,-567L1035,-584L1092,-559L1108,-558L1121,-559L1141,-552L1161,-556L1226,-584L1245,-599L1267,-603L1285,-612L1335,-642L1350,-661ZM-695,-745L-698,-725L-689,-700L-667,-668L-645,-651L-553,-610L-536,-606L-545,-575L-552,-565L-579,-558L-653,-576L-671,-578L-683,-575L-709,-561L-735,-565L-773,-558L-783,-533L-809,-505L-853,-481L-883,-469L-929,-424L-950,-398L-970,-389L-961,-413L-962,-434L-932,-458L-891,-477L-880,-494L-912,-492L-945,-490L-967,-492L-983,-490L-994,-513L-983,-516L-973,-531L-950,-554L-947,-571L-950,-575L-950,-608L-918,-627L-909,-629L-906,-638L-912,-676L-926,-682L-938,-695L-952,-698L-945,-713L-923,-719L-912,-742L-867,-749L-847,-762L-805,-766L-777,-742L-768,-736L-748,-743L-727,-743L-715,-749L-695,-745ZM498,391L511,392L535,407L538,407L545,387L568,376L573,344L588,334L612,332L612,327L597,289L606,244L615,225L633,227L658,233L664,244L677,253L695,252L732,255L776,237L805,225L847,207L865,208L885,214L923,240L935,246L956,246L986,248L1024,248L1073,237L1124,220L1189,186L1229,169L1267,167L1314,175L1350,171L1408,158L1433,148L1450,133L1465,135L1471,145L1479,167L1477,176L1436,220L1392,263L1336,280L1317,304L1312,325L1309,362L1326,411L1327,443L1311,483L1306,509L1302,606L1271,670L1262,678L1226,689L1056,794L935,869L826,939L639,1066L588,1059L571,1053L548,1033L524,1027L509,1001L498,993L483,989L485,980L502,948L495,922L500,912L491,886L495,858L505,845L518,834L520,826L506,813L511,802L529,783L538,781L568,783L570,779L558,772L561,759L568,749L585,740L595,727L605,710L592,670L565,655L580,636L573,627L561,623L555,633L512,633L500,591L498,552L506,522L500,484L479,456L491,404L498,391ZM512,633L555,633L561,623L573,627L580,636L565,655L592,670L605,710L595,727L585,740L568,749L561,759L558,772L570,779L568,783L538,781L529,783L511,802L506,813L520,826L518,834L505,845L495,858L476,877L459,888L444,892L438,916L426,926L397,922L380,924L394,890L402,866L415,845L441,774L456,745L462,704L485,668L503,659L512,648L512,633ZM483,989L498,993L509,1001L524,1027L548,1033L571,1053L588,1059L639,1066L826,939L935,869L979,1035L967,1038L976,1068L1008,1061L1014,1081L991,1102L970,1125L935,1136L661,1222L739,1312L815,1408L768,1436L762,1444L741,1500L738,1502L629,1526L621,1534L588,1596L526,1652L518,1654L356,1624L361,1600L359,1586L374,1506L385,1476L383,1466L385,1423L400,1376L421,1318L430,1290L424,1271L432,1224L439,1188L448,1170L444,1130L444,1108L450,1081L447,1051L450,1006L456,999L483,989ZM495,858L491,886L500,912L495,922L502,948L485,980L483,989L456,999L450,1006L447,1051L436,1051L424,1042L423,1035L392,1025L374,1040L365,1063L356,1096L362,1143L356,1157L361,1160L371,1157L394,1168L394,1173L368,1188L356,1202L344,1239L350,1249L379,1245L405,1235L426,1224L432,1224L424,1271L430,1290L421,1318L400,1376L385,1423L383,1466L385,1476L374,1506L359,1586L348,1600L344,1585L332,1538L312,1466L292,1418L286,1389L250,1275L265,1260L265,1247L292,1215L285,1203L315,1145L333,1089L352,1012L364,971L376,944L380,924L397,922L426,926L438,916L444,892L459,888L476,877L495,858ZM1479,167L1494,163L1521,141L1536,120L1541,118L1567,128L1589,118L1623,130L1655,143L1679,145L1703,146L1729,130L1752,135L1759,150L1758,178L1765,192L1770,192L1788,176L1820,154L1838,158L1842,161L1848,176L1861,225L1876,237L1883,252L1883,276L1895,299L1911,300L1915,308L1933,372L1952,374L1977,389L1988,406L1997,409L2021,406L2056,409L2071,419L2070,424L2036,437L2030,449L2026,473L2047,503L2053,526L2050,539L2018,558L1982,601L1979,610L1979,636L1976,644L1955,642L1955,651L1945,672L1959,698L1959,723L1939,757L1950,764L1982,809L1991,826L2003,820L2012,824L2015,835L2011,847L2027,851L2053,896L2052,907L2042,922L2047,946L2076,948L2088,952L2117,971L2200,1038L2224,1038L2238,1048L2259,1098L2271,1110L2308,1166L2285,1239L2285,1314L2335,1316L2336,1414L2356,1423L2361,1436L2383,1448L2391,1459L2392,1472L2398,1494L2415,1510L2402,1513L2386,1510L2355,1494L2344,1494L2330,1500L2330,1506L2295,1487L2283,1483L2261,1483L2232,1487L2205,1502L2197,1513L2168,1588L2147,1624L2111,1671L2085,1678L1836,1654L1832,1652L1692,1530L1555,1408L1436,1299L1194,1147L1177,1138L1126,1127L991,1102L1014,1081L1008,1061L976,1068L967,1038L979,1035L935,869L1056,794L1226,689L1262,678L1271,670L1302,606L1306,509L1311,483L1327,443L1326,411L1309,362L1312,325L1317,304L1336,280L1392,263L1436,220L1477,176L1479,167ZM17,531L18,535L41,546L89,531L98,533L118,533L130,544L130,561L141,556L164,559L180,554L192,546L206,552L212,552L220,565L203,569L167,569L138,599L123,610L105,616L77,620L64,631L62,644L52,642L41,627L14,629L-23,614L-42,573L-45,548L-32,554L-20,546L-6,533L8,529L17,531Z"/><polygon class="sw d94" points="532,549 591,243 161,167 112,473 532,549"/><polygon class="sw d21" points="859,478 918,172 485,97 435,402 859,478"/><polygon class="sw a14" points="321,192 382,508 803,432 751,117 321,192"/><polygon class="aoi" points="556,353 555,319 522,320 523,354 556,353"/><text x="564" y="351">Antakya study area</text><text class="pl" x="330" y="70">TÜRKİYE</text><text class="pl" x="690" y="430">SYRIA</text><text class="pl" x="120" y="330">Mediterranean Sea</text></svg>
+<div class="keys"><span><i style="background:#2a78d6"></i>Track 14, passed 9 Feb (used here)</span><span><i style="background:#14866d"></i>Track 21, passed 10 Feb</span><span><i style="background:#8a5cc7"></i>Track 94, passed 15 Feb</span><span><i style="background:#d62828"></i>Study area</span></div>
+<figcaption><b>What the satellite saw.</b> Each outline is one image. The small red square is my whole study area. The dates are each track’s first usable pass after the earthquakes.</figcaption></figure>
+<p>I used track 14, the first to pass. It had photographed the city on 28 January and came back on 9 February, three days after the earthquakes.</p>
+</section>
+
+<section>
+<h2>Teaching the map what normal looks like</h2>
+<p>Compare two radar images of the same street and you can score how alike they are, from 0 to 1. This score is called coherence. A building that stands still scores high. A pile of rubble where the building used to be scores low.</p>
+<p>So does a ploughed field, a wet road or a car park that filled up overnight. A low score alone says “something changed”, not “something fell”.</p>
+<p>That is why I first studied a quiet year. I took 28 pairs of images from before the earthquakes and learned, for every 40-metre cell, what its usual score was and how much it usually wobbled. Then I asked which cells had dropped far below their own normal.</p>
+<figure id="maps">
+<button class="zoom" type="button" aria-pressed="false">Zoom all four to the city</button>
+<div class="four">
+<figure><div class="mp"><img src="img/before.png" width="1002" height="1002" alt="Average radar coherence in the year before; the city centre is pale, meaning stable"><i class="dot" aria-hidden="true"></i></div><figcaption><b>1. A normal year</b><span class="scale" style="background:linear-gradient(90deg,#0d366b,#256abf,#6da7ec,#cde2fb)"></span><span class="ends"><span>0 changed</span><span>1 the same</span></span><span>The city is pale. Its buildings looked nearly the same in every image.</span></figcaption></figure>
+<figure><div class="mp"><img src="img/after.png" width="1002" height="1002" alt="Radar coherence across the earthquake; a dark band covers the city and the north"><i class="dot" aria-hidden="true"></i></div><figcaption><b>2. Across the earthquake</b><span class="scale" style="background:linear-gradient(90deg,#0d366b,#256abf,#6da7ec,#cde2fb)"></span><span class="ends"><span>0 changed</span><span>1 the same</span></span><span>A dark band now covers the centre and north. The middle score falls from 0.72 to 0.37.</span></figcaption></figure>
+<figure><div class="mp"><img src="img/anomaly.png" width="1002" height="1002" alt="Cells with unusual change in red, concentrated in central Antakya"><i class="dot" aria-hidden="true"></i></div><figcaption><b>3. Far from normal</b><div class="keys"><span><i style="background:#be2823"></i>Over 3×</span><span><i style="background:#f0a53c"></i>2.5 to 3×</span><span><i style="background:#c9c9c9"></i>Usual</span></div><span>Red cells fell more than three times their usual wobble. They cover a quarter of the square and fill the city.</span></figcaption></figure>
+<figure><div class="mp"><img src="img/buildings.png" width="1002" height="1002" alt="Share of buildings in flagged cells per 400 metre square, highest in the city centre"><i class="dot" aria-hidden="true"></i></div><figcaption><b>4. Where the buildings are</b><span class="scale" style="background:linear-gradient(90deg,#cde2fb,#6da7ec,#256abf,#0d366b)"></span><span class="ends"><span>0%</span><span>100%</span></span><span>Share of buildings sitting mostly in red cells, for each 400-metre square.</span></figcaption></figure>
 </div>
-<figure class="view"><img id="map" src="img/before.png" width="1002" height="1002" alt="">
-<figcaption id="cap" aria-live="polite"></figcaption></figure>
+<figcaption style="margin-top:18px"><b>The same 20 km square, four ways.</b> Point at one map to see the same spot on the others. Click or tap to zoom all four there, and again to zoom out.</figcaption></figure>
+<p>Read them in order and the story looks complete. A steady city goes dark, the dark turns red, and two thirds of its buildings (52,644 of 80,023) sit in the red.</p>
+<p>It would have been easy to stop here and call it a damage map.</p>
+</section>
+
+<section>
+<h2>Then I looked at the real photos</h2>
+<p>After the earthquakes, the European Union’s Copernicus emergency service asked trained analysts to study sharp satellite photos of Antakya and grade 3,689 building blocks by eye. That gave me something to check against. I put their grades and my radar flags on top of photos taken before and after.</p>
+<p>Drag the handle on each photo to move between 22 December 2022 and 11 February 2023.</p>
+<div class="keys"><span><i style="background:#d62828"></i>Destroyed</span><span><i style="background:#f58c28"></i>Damaged</span><span><i style="background:#f2d34c"></i>Possibly damaged</span><span><i style="background:#788496"></i>No visible damage</span></div>
+<section class="place">
+<h3>By the river, all three agree</h3>
+<p>Apartment blocks stood here in December. In February several are heaps of pale rubble. The analysts marked three of these blocks as destroyed, and the radar is red across most of the built-up ground.</p>
+<figure>
+<div class="cmp" style="--p:50%"><img src="img/riverside-before.jpg" width="1280" height="960" alt="the riverside blocks in the north of the city on 22 December 2022, before the earthquakes" loading="lazy"><img class="top-img" src="img/riverside-after.jpg" width="1280" height="960" alt="Riverside blocks on 11 February 2023; several apartment buildings are now rubble" loading="lazy"><span class="tag l">22 Dec 2022</span><span class="tag r">11 Feb 2023</span><i class="bar-h" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Slide between before and after, the riverside blocks in the north of the city"></div>
+<div class="two">
+<div><div class="stack"><img src="img/riverside-after.jpg" width="1280" height="960" alt="" loading="lazy"><img src="img/riverside-experts.png" width="1280" height="960" alt="Copernicus damage grades outlined on the after photo, the riverside blocks in the north of the city" loading="lazy"></div><p class="cap"><b>What the experts marked.</b> Three blocks are outlined as destroyed, with damaged blocks beside them.</p></div>
+<div><div class="stack"><img src="img/riverside-after.jpg" width="1280" height="960" alt="" loading="lazy"><img src="img/riverside-radar.png" width="1280" height="960" alt="Radar flags tinted on the after photo, the riverside blocks in the north of the city" loading="lazy"></div><p class="cap"><b>What my radar map flagged.</b> Red over the apartments. The field at the top right stays mostly clear.</p></div>
 </div>
+</figure>
 </section>
-
-<section>
-<h2>How it works</h2>
-<ol>
-<li><b>Measure similarity.</b> Coherence scores how alike two radar images of the same spot are, from 0 to 1. Collapsed buildings lower it, but so do growing crops, rain and moved vehicles.</li>
-<li><b>Learn what is normal.</b> For each 40 m cell, I took the average and the usual spread of coherence over 28 pre-earthquake pairs.</li>
-<li><b>Flag unusual drops.</b> A cell is flagged when its coherence falls more than three times its usual spread below its own average.</li>
-<li><b>Check the result.</b> I compared the flags with Copernicus Emergency Management Service damage grades for 3,689 building blocks.</li>
-</ol>
-</section>
-
-<section>
-<h2>Does it find damage?</h2>
-<p>It flagged 96% of the blocks graded damaged or destroyed. It also flagged 87% of the blocks with no visible damage, so a flag says little about any one block. The overall separation score (AUC) is 0.56, where 0.5 is a coin toss and 1.0 is perfect.</p>
-<div class="card tw">
-<table>
-<thead><tr><th>Copernicus grade</th><th class="n">Blocks</th><th class="bar">Share flagged by the radar map</th><th class="n">%</th></tr></thead>
-<tbody>
-<tr><td>No visible damage</td><td class="n">3,295</td><td class="bar"><i style="width:87.2%"></i></td><td class="n">87.2</td></tr>
-<tr><td>Possibly damaged</td><td class="n">114</td><td class="bar"><i style="width:93.9%"></i></td><td class="n">93.9</td></tr>
-<tr><td>Damaged</td><td class="n">212</td><td class="bar"><i style="width:95.8%"></i></td><td class="n">95.8</td></tr>
-<tr><td>Destroyed</td><td class="n">68</td><td class="bar"><i style="width:97.1%"></i></td><td class="n">97.1</td></tr>
-</tbody></table>
+<section class="place">
+<h3>In the centre, radar cannot find the edges</h3>
+<p>On the west bank, whole rows between the park and the river have collapsed. The analysts drew their lines around exactly those rows.</p><p>The radar is red there too. It is also red over the park, the river and the streets on the other side. By February, what look like white tents had filled the park and vehicles crowded the roads. Those count as change as well.</p>
+<figure>
+<div class="cmp" style="--p:50%"><img src="img/centre-before.jpg" width="1280" height="960" alt="the city centre beside the Orontes river on 22 December 2022, before the earthquakes" loading="lazy"><img class="top-img" src="img/centre-after.jpg" width="1280" height="960" alt="City centre on 11 February 2023; rows of buildings by the river have collapsed and the park is full of white shapes that look like tents" loading="lazy"><span class="tag l">22 Dec 2022</span><span class="tag r">11 Feb 2023</span><i class="bar-h" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Slide between before and after, the city centre beside the Orontes river"></div>
+<div class="two">
+<div><div class="stack"><img src="img/centre-after.jpg" width="1280" height="960" alt="" loading="lazy"><img src="img/centre-experts.png" width="1280" height="960" alt="Copernicus damage grades outlined on the after photo, the city centre beside the Orontes river" loading="lazy"></div><p class="cap"><b>What the experts marked.</b> The destroyed rows stand out from their neighbours.</p></div>
+<div><div class="stack"><img src="img/centre-after.jpg" width="1280" height="960" alt="" loading="lazy"><img src="img/centre-radar.png" width="1280" height="960" alt="Radar flags tinted on the after photo, the city centre beside the Orontes river" loading="lazy"></div><p class="cap"><b>What my radar map flagged.</b> Nearly everything is red: 93% of this view.</p></div>
 </div>
-<p class="sub" style="margin-top:12px">Copernicus grades come from looking down at satellite images, so they can miss damage to walls and lower floors. Some "false" flags may be real damage.</p>
-<p>I then tested four other ways of scoring change. The simplest, coherence across the earthquake with no baseline, did best: AUC 0.64 by block and 0.73 on a 400 m grid, against 0.57 and 0.61 for the baseline method in the same test. A likely reason: city blocks are so steady in normal times that almost any disturbance there counts as extreme.</p>
+</figure>
+</section>
+<section class="place">
+<h3>In the old town, the experts missed something</h3>
+<p>This one surprised me. The analysts graded 64 of the 65 blocks in this view as having no visible damage. By that measure my all-red radar map looks completely wrong.</p><p>Now drag the handle and watch the pale domed roof in the middle. That is the Habib-i Neccar Mosque. In February its dome is gone, and the street corner below it is covered in rubble. The block around the mosque is still graded “no visible damage”.</p>
+<figure>
+<div class="cmp" style="--p:50%"><img src="img/oldtown-before.jpg" width="1280" height="960" alt="the old town around Habib-i Neccar Mosque on 22 December 2022, before the earthquakes" loading="lazy"><img class="top-img" src="img/oldtown-after.jpg" width="1280" height="960" alt="Old town on 11 February 2023; the mosque dome is gone and rubble covers the corner below it" loading="lazy"><span class="tag l">22 Dec 2022</span><span class="tag r">11 Feb 2023</span><i class="bar-h" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Slide between before and after, the old town around Habib-i Neccar Mosque"></div>
+<div class="two">
+<div><div class="stack"><img src="img/oldtown-after.jpg" width="1280" height="960" alt="" loading="lazy"><img src="img/oldtown-experts.png" width="1280" height="960" alt="Copernicus damage grades outlined on the after photo, the old town around Habib-i Neccar Mosque" loading="lazy"></div><p class="cap"><b>What the experts marked.</b> Grey outlines almost everywhere, including around the mosque.</p></div>
+<div><div class="stack"><img src="img/oldtown-after.jpg" width="1280" height="960" alt="" loading="lazy"><img src="img/oldtown-radar.png" width="1280" height="960" alt="Radar flags tinted on the after photo, the old town around Habib-i Neccar Mosque" loading="lazy"></div><p class="cap"><b>What my radar map flagged.</b> Every cell is red.</p></div>
+</div>
+</figure>
+</section>
+<figure><div class="two"><div><div class="stack"><img src="img/mosque-before.jpg" width="1000" height="750" alt="Close-up of the mosque on 22 December 2022 with its pale dome intact" loading="lazy"><span class="tag l">22 Dec 2022</span></div></div><div><div class="stack"><img src="img/mosque-after.jpg" width="1000" height="750" alt="Close-up on 11 February 2023: a dark hole where the dome was, rubble along the street corner" loading="lazy"><span class="tag l">11 Feb 2023</span></div></div></div><figcaption><b>The mosque, close up.</b> A dark hole where the dome was, and rubble across the corner to the south-west.</figcaption></figure>
+<p class="pull">The radar saw change everywhere. The experts saw too little of it here. Neither map was the whole truth.</p>
+<p>The analysts were working fast, looking almost straight down at tightly packed roofs. A house can lose its walls and keep its roof, and from above it looks fine.</p>
 </section>
 
 <section>
-<h2>Buildings and facilities inside the flagged area</h2>
-<p>Of 80,023 buildings assessed, 52,644 (66%) sit mostly in flagged cells. So do 77 of 88 mapped facilities, including 21 of 23 schools and all six hospitals. Given the false-flag rate above, these are counts of places exposed to unusual change. They are not damage estimates.</p>
+<h2>The whole city, side by side</h2>
+<p>Three places cannot speak for a city, so here is everything the analysts graded next to my radar map.</p>
+<figure><div class="two" id="city"><div><div class="mp"><img src="img/city-radar.png" width="1200" height="1500" alt="Radar flags over the city, mostly solid red" loading="lazy"><i class="dot" aria-hidden="true"></i></div><p class="cap"><b>My radar flags</b></p><div class="keys"><span><i style="background:#be2823"></i>More than 3× the usual spread</span><span><i style="background:#f0a53c"></i>2.5 to 3×</span><span><i style="background:#c9c9c9"></i>Within the usual range</span></div></div><div><div class="mp"><img src="img/city-experts.png" width="1200" height="1500" alt="Expert damage grades by block; damage follows the river and the main road north, most blocks are graded no visible damage" loading="lazy"><i class="dot" aria-hidden="true"></i></div><p class="cap"><b>Copernicus expert grades</b></p><div class="keys"><span><i style="background:#d62828"></i>Destroyed</span><span><i style="background:#f58c28"></i>Damaged</span><span><i style="background:#f2d34c"></i>Possibly damaged</span><span><i style="background:#788496"></i>No visible damage</span></div></div></div>
+<figcaption style="margin-top:16px">The black line is the edge of the area the analysts studied. Point at one map to see the same spot on the other, or click to zoom both.</figcaption></figure>
+<p>The analysts’ damage follows the river and the main road north. My red covers that, and almost everything else.</p>
+<div class="card" style="overflow-x:auto;margin:28px 0"><table>
+<thead><tr><th>Expert grade</th><th class="n">Blocks</th><th>Share my radar map flagged</th><th class="n">%</th></tr></thead><tbody><tr><td>No visible damage</td><td class="n">3,295</td><td class="bar"><i style="width:87.2%"></i></td><td class="n">87.2</td></tr><tr><td>Possibly damaged</td><td class="n">114</td><td class="bar"><i style="width:93.9%"></i></td><td class="n">93.9</td></tr><tr><td>Damaged</td><td class="n">212</td><td class="bar"><i style="width:95.8%"></i></td><td class="n">95.8</td></tr><tr><td>Destroyed</td><td class="n">68</td><td class="bar"><i style="width:97.1%"></i></td><td class="n">97.1</td></tr></tbody></table></div>
+<p>The map caught 96% of the blocks graded damaged or destroyed. It also flagged 87% of the blocks with no visible damage. On a scale where 0.5 is a coin toss and 1.0 is perfect, it scores 0.56.</p>
+<p>The old town shows that some of those false alarms were probably real damage. I cannot say how many without checks on the ground, so I report the score as it is.</p>
 </section>
 
 <section>
-<h2>How I would use it</h2>
+<h2>The simpler idea did better</h2>
+<p>I had assumed that learning a full year of normal would make the map smarter. I tested that against four other ways of scoring change, and the plainest one won: just compare the image before with the image after.</p>
+<p>It scored 0.64 by block and 0.73 on a 400-metre grid. My method scored 0.57 and 0.61 in the same test.</p>
+<p>I think the reason is the city itself. Buildings are so still in a normal year that almost any disturbance, even dust and parked trucks, counts as extreme. My careful baseline had made the map too easy to alarm.</p>
+</section>
+
+<section>
+<h2>What I would use it for</h2>
+<p>I would still make this map in the first days of a disaster. I would just be careful about what I asked of it.</p>
 <ul>
-<li><b>Suitable:</b> scanning a wide area quickly, and choosing which neighbourhoods to check first with high-resolution images or field teams.</li>
-<li><b>Not suitable:</b> counting collapsed buildings, or deciding whether a given school or hospital is safe.</li>
-<li><b>Next steps:</b> add the two other satellite tracks that cover the city, repeat the map every 12 days, and overlay roads.</li>
+<li><b>Good for:</b> scanning a wide area fast, and choosing which neighbourhoods to check first with sharp photos or people on the ground.</li>
+<li><b>Not good for:</b> counting fallen buildings, or deciding whether one school or hospital is safe. All six mapped hospitals sit in red cells, and that alone tells you nothing about their condition.</li>
+<li><b>Next:</b> add the other two satellite tracks, repeat the map every 12 days, and lay the roads over it.</li>
 </ul>
+<p>The lesson I kept is a simple one. A map can be right that something changed and still be wrong about what. Put it beside a real photo before you trust it.</p>
 </section>
 
-<details><summary>Data and method notes</summary>
-<p>Radar: Copernicus Sentinel-1 data (2022–2023), track ASCENDING_14, processed to coherence with ASF HyP3. Damage grades: Copernicus EMS, activation EMSR648, area 11. Buildings: Microsoft Building Footprints. Facilities: © OpenStreetMap contributors, as mapped on 5 February 2023; coverage is incomplete.</p>
-<p>AUC treats damaged and destroyed blocks as positive and blocks with no visible damage as negative; "possibly damaged" blocks are left out. The five scoring methods were chosen and tested on the same city, so the best one still needs testing elsewhere. A building counts as flagged when at least half of its footprint is in flagged cells. The map leaves out 0.8% of cells, mostly water and other places where coherence is always too low to judge.</p>
-<p>The approach follows the World Bank's Alternative Data for Crisis guide. Analysis in Python on Kaggle.</p>
+<details><summary>Data, credits and method notes</summary>
+<p><b>Radar.</b> Contains modified Copernicus Sentinel-1 data (2022–2023), track 14 ascending, pair 28 January and 9 February 2023, processed to coherence with ASF HyP3. The red class is a drop of more than three standard deviations below each cell’s own average. 0.8% of cells, mostly water, are left out.</p>
+<p><b>Before and after photos.</b> WorldView-2 images, 22 December 2022 and 11 February 2023, © Maxar Technologies, from the <a href="https://registry.opendata.aws/maxar-open-data/">Maxar Open Data Program</a>, licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Cropped and resized, with overlays added. The satellite looked from a different angle each time, so tall buildings lean differently.</p>
+<p><b>Expert grades.</b> © European Union, Copernicus Emergency Management Service, <a href="https://mapping.emergency.copernicus.eu/activations/EMSR648/">EMSR648</a>, area 11, first monitoring update. Graded by eye from Pléiades (7 February) and WorldView-2 (9 February) images, which are not the photos shown here. In the old town, the mosque’s dome is already missing in a Maxar image from 8 February.</p>
+<p><b>Other sources.</b> Wide photo: contains modified Copernicus Sentinel-2 data (2022). Borders: Natural Earth, simplified. Buildings: Microsoft Building Footprints. Facilities: © OpenStreetMap contributors, as mapped on 5 February 2023; coverage is incomplete.</p>
+<p><b>Scoring.</b> The score is AUC. Damaged and destroyed blocks count as positive and blocks with no visible damage as negative; “possibly damaged” is left out. All five methods were chosen and tested on the same city, so the best one still needs testing elsewhere. The 0.57 differs slightly from 0.56 because the comparison scored each block a little differently. A building counts as flagged when at least half of its footprint is in red cells.</p>
+<p>The approach follows the World Bank’s Alternative Data for Crisis guide. Analysis in Python on Kaggle.</p>
 </details>
-</div>
+</article>
 </main>
 <script>
-const blue='linear-gradient(90deg,#0d366b,#256abf,#6da7ec,#cde2fb)',blueR='linear-gradient(90deg,#cde2fb,#6da7ec,#256abf,#0d366b)';
-const ramp=(g,a,b)=>`<div class="scale" style="background:${g}"></div><div class="ends"><span>${a}</span><span>${b}</span></div>`;
-const key=(c,t)=>`<div class="key"><i style="background:${c}"></i>${t}</div>`;
-const L={
-before:['Usual similarity','Average coherence over the year before the earthquakes. The city is pale: its buildings looked almost the same in every image. The median is 0.72.',ramp(blue,'0 changed','1 the same'),'Average radar coherence before the earthquake; the city centre is pale, meaning stable'],
-after:['Across the earthquake','Coherence between 28 January and 9 February. A wide dark band now covers the centre and north, including the city. The median falls to 0.37.',ramp(blue,'0 changed','1 the same'),'Radar coherence across the earthquake; a dark band covers the city and the north'],
-anomaly:['Unusual change','Cells that dropped far below their own normal range. The strongest class covers 101.5 km², a quarter of the area, and is densest in the city.',key('#be2823','More than 3× the usual spread')+key('#f0a53c','2.5 to 3×')+key('#c9c9c9','Within the usual range'),'Cells with unusual change in red, concentrated in central Antakya'],
-buildings:['Buildings','Share of buildings that sit mostly in flagged cells, per 400 m square. Squares with fewer than five buildings are left blank.',ramp(blueR,'0%','100%'),'Share of buildings in flagged cells per 400 metre square, highest in the city centre']};
-const img=document.getElementById('map'),cap=document.getElementById('cap'),bs=document.querySelectorAll('.seg button');
-function show(k){const [t,d,l,a]=L[k];img.src=`img/${k}.png`;img.alt=a;cap.innerHTML=`<h3>${t}</h3><p>${d}</p>${l}<p style="margin-top:16px">North is up. The map is 20 km wide.</p>`;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
-bs.forEach(b=>b.onclick=()=>show(b.dataset.k));show('before');
+document.querySelectorAll('.cmp').forEach(c=>{
+  const i=c.querySelector('input'),set=()=>c.style.setProperty('--p',i.value+'%');i.oninput=set;
+  const drag=e=>{const r=c.getBoundingClientRect();i.value=(e.clientX-r.left)/r.width*100;set()};
+  c.onpointerdown=e=>{if(e.pointerType==='mouse')e.preventDefault();c.setPointerCapture(e.pointerId);drag(e)};
+  c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))drag(e)};
+});
+// Linked maps: the same spot is marked, or zoomed, on every map in the group
+function link(box,btn,city){
+  const maps=[...box.querySelectorAll('.mp')];let z=null;
+  const at=(e,m)=>{const r=m.getBoundingClientRect();return[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100]};
+  const zoom=p=>{z=p;box.classList.toggle('zoomed',!!p);box.classList.remove('linked');
+    maps.forEach(m=>{const s=m.querySelector('img').style;if(p)s.transformOrigin=p[0]+'% '+p[1]+'%';s.transform=p?'scale(3)':''});
+    if(btn){btn.textContent=p?'Show the whole area':'Zoom all four to the city';btn.setAttribute('aria-pressed',!!p)}};
+  maps.forEach(m=>{
+    m.onpointermove=e=>{if(e.pointerType!=='mouse')return;const[x,y]=at(e,m);box.classList.add('linked');maps.forEach(o=>{const d=o.querySelector('.dot').style;d.left=x+'%';d.top=y+'%'})};
+    m.onpointerleave=()=>box.classList.remove('linked');
+    m.onclick=e=>zoom(z?null:at(e,m))});
+  if(btn)btn.onclick=()=>zoom(z?null:city);
+}
+link(document.getElementById('maps'),document.querySelector('.zoom'),[50,45]);
+link(document.getElementById('city'));
 </script>
 </body>
 </html>
