@@ -2,13 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한국 ODA 흐름 분석: 2016–2025 | Seungkyum Kim</title>
 <meta name="description" content="OECD CRS 데이터로 본 한국 양자 ODA의 규모, 협력국, 분야별 흐름과 사업 기획 인사이트">
-<script>
-{const s=localStorage.getItem('pref-theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}
-</script>
-<link rel="stylesheet" href="../assets/project.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/base.css?v=1">
+<link rel="stylesheet" href="../assets/project.css?v=2">
 <style>
 .oda{display:flex;flex-direction:column;gap:var(--cds-gap-xl);max-width:1100px}
 .oda h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
@@ -45,7 +45,7 @@
 </style>
 </head>
 <body>
-<nav class="top"><a href="../../#projects">← Seungkyum Kim, Projects</a></nav>
+<nav class="top" aria-label="뒤로"><a class="glass" href="../../#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>프로젝트</a></nav>
 <main>
 <div class="oda" data-read lang="ko">
 <header id="top">
@@ -323,7 +323,7 @@ dash.draw('cutBars', (el) => {
   const rows0 = odaRows('sector_cut');
   if (!rows0) { el.querySelectorAll('svg').forEach((s) => s.remove()); return; }
   const rows = rows0.slice().sort((a, b) => a.change_pct - b.change_pct);
-  const rh = 24, m = { t: 8, r: 96, b: 28, l: 48 }, lw = 110, h = m.t + m.b + rh * rows.length;
+  const rh = 24, m = { t: 8, r: 124, b: 28, l: 48 }, lw = 110, h = m.t + m.b + rh * rows.length;
   const { svg, w } = odaSvg(el, h);
   svg.attr('aria-label', 'DAC 전체 분야별 지출 변화율 2024→2025');
   const lo = Math.min(0, d3.min(rows, (r) => r.change_pct)), hi = Math.max(0, d3.max(rows, (r) => r.change_pct));

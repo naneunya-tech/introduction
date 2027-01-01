@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>International migration flows, 2019–2022 | Seungkyum Kim</title>
 <meta name="description" content="Interactive map of migration flows between 181 countries and territories, 2019–2022, based on Meta estimates">
-<script>
-{const s=localStorage.getItem('pref-theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}
-</script>
-<link rel="stylesheet" href="../assets/project.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/base.css?v=1">
+<link rel="stylesheet" href="../assets/project.css?v=2">
 <style>
 .mg{--in:#257de0;--out:#f47230;--mix:var(--color-panel);display:flex;flex-direction:column;gap:var(--cds-gap-lg);max-width:1320px;color:var(--color-fg)}
 .mg h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.2}
@@ -19,17 +19,13 @@
 .mg .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 .mg .bar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-lg);align-items:center}
 .mg .ctl{display:flex;align-items:center;gap:8px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.mg .seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden}
-.mg button{font:inherit;color:var(--color-fg);background:var(--color-panel);border:0;padding:8px 12px;min-height:36px;cursor:pointer}
-.mg .seg button+button{border-left:1px solid var(--color-border-line)}
-.mg button[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
-.mg button:focus-visible,.mg select:focus-visible{outline:2px solid var(--in);outline-offset:-2px}
 .mg .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
 .mg .maphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-sm)}
 .mg .map{position:relative;min-height:150px}
 .mg .map svg{display:block;width:100%;touch-action:pan-y;cursor:grab}
-.mg .zoom{display:inline-flex;gap:4px}
-.mg .zoom button{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);min-width:36px;padding:4px 10px}
+.mg .zoom{display:inline-flex;gap:8px;align-items:flex-start}
+.mg #country{width:190px}
+.mg .zoom button{font:inherit;font-size:.9375rem;color:var(--label);background:var(--seg-track,var(--fill));border:0;border-radius:999px;min-width:44px;min-height:44px;padding:4px 14px;cursor:pointer}
 .mg .land{stroke:var(--color-panel);stroke-width:calc(.6px/var(--k,1))}
 .mg .land.on,.mg .tiny.on{cursor:pointer}
 .mg .land.hov{stroke:var(--color-fg);stroke-width:calc(1.4px/var(--k,1))}
@@ -62,7 +58,7 @@
 </style>
 </head>
 <body>
-<nav class="top"><a href="../../#projects">← Seungkyum Kim, Projects</a></nav>
+<nav class="top" aria-label="Back"><a class="glass" href="../../#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>Projects</a></nav>
 <main>
 <div class="mg" lang="en">
 <header>

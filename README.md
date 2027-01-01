@@ -6,7 +6,7 @@ Personal portfolio site of Seungkyum Kim, served with GitHub Pages: https://nane
 - `projects/oda-report/`: Korea's ODA flows, 2016–2025
 - `projects/migration-map/`: global migration flows, 2019–2022
 - `projects/earthquake-change/`: radar change map of Antakya after the February 2023 earthquakes
-- `projects/assets/`: shared style, small data runtime (`dash.js`) and D3
+- `projects/assets/`: shared styles (`base.css` for every page, `project.css` for project pages), small data runtime (`dash.js`) and D3
 
 To preview locally, run `python -m http.server` in this folder and open http://localhost:8000.
 
@@ -19,3 +19,7 @@ To preview locally, run `python -m http.server` in this folder and open http://l
 - Damage grades: Copernicus Emergency Management Service, [EMSR648](https://mapping.emergency.copernicus.eu/activations/EMSR648/).
 - [Microsoft Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), ODbL. Aggregated from the original.
 - Facilities: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Counts only.
+
+## Design
+
+The pages follow Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines): shared colors, type and navigation live in `projects/assets/base.css`, and light or dark appearance follows the visitor's system setting.

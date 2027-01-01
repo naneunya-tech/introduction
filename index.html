@@ -1,417 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Seungkyum Kim — Portfolio</title>
-  <meta name="description" content="Personal website of Seungkyum Kim — KOICA professional & MSc Social Science Research Methods (Politics) at the University of Bristol. Data, policy, and development." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg: #0b0c10;
-      --surface: #121318;
-      --muted: #8a8f98;
-      --text: #e6e8eb;
-      --brand: #5aa9ff;
-      --brand-2:#7aefc6;
-      --card:#171923;
-      --ring: rgba(122,239,198,.55);
-      --shadow: 0 10px 30px rgba(0,0,0,.35);
-      --radius: 16px;
-    }
-    @media (prefers-color-scheme: light){
-      :root{ --bg:#fbfdff; --surface:#ffffff; --muted:#586174; --text:#0c1020; --card:#f6f8fb; --shadow: 0 10px 30px rgba(12,16,32,.12); }
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0; padding:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: var(--bg); color: var(--text);}
-    a{color: var(--brand); text-decoration: none}
-    a:hover{opacity:.9}
-    .wrap{max-width:1100px; margin:0 auto; padding:0 20px}
-    header{
-      position:sticky; top:0; z-index:50; backdrop-filter: saturate(180%) blur(12px);
-      background: color-mix(in oklab, var(--surface) 80%, transparent);
-      border-bottom: 1px solid color-mix(in oklab, var(--muted) 40%, transparent);
-    }
-    .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
-    .nav a.logo{display:flex; gap:10px; align-items:center; font-weight:800; letter-spacing:.3px; color:var(--text)}
-    .chip{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px; background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 30%, transparent), color-mix(in oklab, var(--brand-2) 30%, transparent)); border:1px solid color-mix(in oklab, var(--brand) 35%, transparent)}
-    .chip svg{width:18px;height:18px}
-    .nav ul{list-style:none; display:flex; gap:18px; margin:0; padding:0}
-    .nav ul a{color:var(--text); opacity:.8}
-    .nav ul a:hover{opacity:1}
-    .btn{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background:var(--surface); color:var(--text); border:1px solid color-mix(in oklab, var(--muted) 40%, transparent)}
-    .btn:hover{transform: translateY(-1px); box-shadow: var(--shadow)}
-    .btn-ghost{background:transparent}
-    .theme-toggle{cursor:pointer}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seungkyum Kim — Portfolio</title>
+<meta name="description" content="Personal website of Seungkyum Kim — KOICA professional & MSc Social Science Research Methods (Politics) at the University of Bristol. Data, policy, and development.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="projects/assets/base.css?v=1">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:60;background:var(--raised);padding:12px 16px;border-radius:12px}
 
-    /* Hero */
-    .hero{padding:72px 0 40px; position:relative}
-    .grid-hero{display:grid; grid-template-columns: 1.2fr .8fr; gap:36px}
-    .hero h1{font-size: clamp(32px, 4vw, 56px); line-height:1.05; margin:10px 0 14px}
-    .sub{font-size: clamp(16px, 1.6vw, 18px); color:var(--muted)}
-    .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
-    .card{background:var(--card); border:1px solid color-mix(in oklab, var(--muted) 35%, transparent); border-radius: var(--radius); box-shadow: var(--shadow)}
-    .hero-card{padding:20px}
-    .avatar{width:120px; height:120px; border-radius:26px; overflow:hidden; border:1px solid color-mix(in oklab, var(--brand) 40%, transparent)}
-    .avatar img{width:100%; height:100%; object-fit:cover}
+/* Tab bar: top on wide windows, bottom on narrow ones */
+.tabs{position:fixed;z-index:50;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:4px}
+.tabs a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;color:var(--label);font-size:.9375rem;font-weight:500;text-decoration:none}
+.tabs a[aria-current]{background:var(--glass-sel);font-weight:600}
+.tabs svg{width:20px;height:20px;fill:currentColor;flex:none}
 
-    .kpi{display:grid; grid-template-columns: repeat(3,1fr); gap:14px; margin-top:20px}
-    .kpi .k{padding:16px; border-radius:14px; background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 65%, transparent), color-mix(in oklab, var(--surface) 0%, transparent)); border:1px dashed color-mix(in oklab, var(--muted) 35%, transparent)}
-    .k h3{margin:0; font-size:24px}
-    .k p{margin:6px 0 0; color:var(--muted); font-size:12px}
+.hero{padding-top:clamp(112px,16vh,168px);padding-bottom:72px}
+h1{font-size:clamp(2.75rem,7.4vw,5rem);font-weight:700;letter-spacing:-.035em;line-height:1.02;margin:0 0 20px}
+.intro{font-size:clamp(1.1875rem,2.1vw,1.5rem);line-height:1.42;color:var(--label-2);max-width:35em;margin:0;text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--fill);color:var(--label)}
+.btn.primary{background:var(--accent-fill);color:var(--on-accent)}
+.btn:active{opacity:.7}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:56px 0 0;border-top:1px solid var(--separator)}
+.facts div{padding:20px 24px 0 0;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.facts dd{margin:0;font-size:1.75rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.facts dt{color:var(--label-2);font-size:.9375rem;margin-top:4px}
 
-    /* Sections */
-    section{padding:64px 0}
-    h2.section{font-size: clamp(22px, 2.2vw, 28px); margin:0 0 18px}
-    .lead{color:var(--muted)}
+section{padding-block:56px}
+h2{font-size:clamp(1.75rem,3.6vw,2.5rem);font-weight:700;letter-spacing:-.022em;margin:0 0 24px}
+h3{font-size:1.375rem;font-weight:700;letter-spacing:-.012em;margin:0}
+.lead{color:var(--label-2);max-width:40em;margin:-10px 0 28px;text-wrap:pretty}
 
-    /* About */
-    .about{display:grid; grid-template-columns: 1fr 1fr; gap:24px}
-    .about .box{padding:20px}
-    .tags{display:flex; flex-wrap:wrap; gap:8px}
-    .tag{padding:8px 12px; border-radius:999px; background:color-mix(in oklab, var(--brand) 14%, transparent); border:1px solid color-mix(in oklab, var(--brand) 25%, transparent); font-size:12px}
+/* Work */
+.work{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.item{display:flex;flex-direction:column;background:var(--group);border-radius:var(--radius-l);overflow:hidden;color:inherit;text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.item.wide{grid-column:1/-1}
+.item img{display:block;width:100%;height:auto}
+.item .pic{aspect-ratio:16/10;object-fit:cover}
+.item .map{padding:24px 24px 0}
+.item .body{display:flex;flex-direction:column;flex:1;gap:8px;padding:24px 28px 28px}
+.item p{margin:0;color:var(--label-2);max-width:40em}
+.item .tools{font-size:.875rem}
+.item .open{margin-top:auto;padding-top:10px;color:var(--accent);font-weight:600}
+@media (hover:hover){.item:hover{transform:scale(1.008)}.item:hover .open{text-decoration:underline}}
+.item:active{transform:scale(.99)}
 
-    /* Timeline */
-    .timeline{position:relative; margin-top:20px}
-    .timeline::before{content:""; position:absolute; left:14px; top:0; bottom:0; width:2px; background: color-mix(in oklab, var(--muted) 35%, transparent)}
-    .t-item{position:relative; padding-left:44px; margin:20px 0}
-    .t-dot{position:absolute; left:6px; top:6px; width:16px; height:16px; border-radius:50%; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:0 0 0 4px color-mix(in oklab, var(--brand) 20%, transparent)}
-    .t-title{margin:0; font-weight:700}
-    .t-meta{margin:6px 0 0; color:var(--muted); font-size:13px}
+/* Inset grouped lists */
+.sub{font-size:1.25rem;margin:48px 0 14px}
+.list{list-style:none;margin:0;padding:0 24px;background:var(--group);border-radius:var(--radius-m)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:16px 0}
+.list li+li{border-top:1px solid var(--separator)}
+.list b{font-weight:600}
+.list span{color:var(--label-2);font-size:.9375rem}
+.list .end{text-align:right;font-variant-numeric:tabular-nums}
+.list .full{grid-column:1/-1;max-width:44em}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 32px;align-items:start}
+.cols .sub{margin-top:12px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.skills h3{font-size:1.25rem;padding-bottom:12px;border-bottom:1px solid var(--separator)}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{padding:9px 0}
+footer{padding-block:24px 56px;color:var(--label-2);font-size:.875rem}
 
-    /* Projects */
-    .projects{display:grid; grid-template-columns: repeat(12, 1fr); gap:18px}
-    .project{grid-column: span 6; padding:18px; display:flex; flex-direction:column; gap:12px}
-    .project .thumb{aspect-ratio: 16/9; border-radius:12px; background:linear-gradient(135deg, color-mix(in oklab, var(--brand) 25%, transparent), color-mix(in oklab, var(--brand-2) 25%, transparent)); display:flex; align-items:center; justify-content:center; font-weight:700; opacity:.95}
-    .thumb img{width:100%; height:100%; object-fit:cover; object-position:top; border-radius:inherit}
-    .project .meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-    .project .meta .pill{font-size:12px; padding:6px 10px; border-radius:999px; background: color-mix(in oklab, var(--surface) 70%, transparent); border:1px solid color-mix(in oklab, var(--muted) 35%, transparent)}
-
-    /* Skills */
-    .skills{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px}
-    .skill{padding:18px}
-    .meter{height:8px; background: color-mix(in oklab, var(--muted) 25%, transparent); border-radius:999px; overflow:hidden}
-    .meter span{display:block; height:100%; background: linear-gradient(90deg, var(--brand), var(--brand-2))}
-
-    /* Contact */
-    .contact-grid{display:grid; grid-template-columns: 1fr 1fr; gap:24px}
-    form{display:grid; gap:12px}
-    input, textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid color-mix(in oklab, var(--muted) 30%, transparent); background: var(--surface); color: var(--text)}
-    textarea{min-height:120px; resize:vertical}
-    .note{font-size:12px; color:var(--muted)}
-
-    /* Footer */
-    footer{padding:28px 0 48px; color:var(--muted)}
-
-    /* Responsive */
-    @media (max-width: 900px){
-      .grid-hero{grid-template-columns: 1fr}
-      .about{grid-template-columns: 1fr}
-      .projects .project{grid-column: span 12}
-      .skills{grid-template-columns: 1fr;}
-      .contact-grid{grid-template-columns: 1fr}
-    }
-
-    @media (max-width: 640px){
-      .nav{height:auto; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; gap:8px}
-      .nav ul{order:3; width:100%; justify-content:space-between}
-    }
-    section{scroll-margin-top:72px}
-    section.wrap{padding:40px 20px}
-    section.hero.wrap{padding-top:64px}
-    .hero-card{align-self:start}
-
-    /* Reveal Animations */
-    .reveal{opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease}
-    .reveal.in{opacity:1; transform: none}
-  </style>
+@media (max-width:820px){.skills,.cols{grid-template-columns:1fr}.cols{gap:8px}.cols .sub{margin-top:20px}}
+@media (max-width:640px){
+  html{scroll-padding-top:24px}
+  .tabs{top:auto;bottom:max(14px,env(safe-area-inset-bottom));width:min(400px,calc(100% - 32px))}
+  .tabs a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:0 4px;font-size:.6875rem}
+  .tabs svg{width:22px;height:22px}
+  .hero{padding-top:max(64px,env(safe-area-inset-top));padding-bottom:40px}
+  .facts{margin-top:40px;grid-template-columns:1fr;border:0}
+  .facts div{padding:14px 0;border-top:1px solid var(--separator)}
+  section{padding-block:40px}
+  .work{grid-template-columns:1fr}
+  .item .map{padding:16px 12px 0}.item .body{padding:20px}
+  .list{padding-inline:20px}
+  #projects .list li{grid-template-columns:1fr}#projects .list .end{text-align:left;order:1}
+  footer{padding-bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item,.item:hover,.item:active{transition:none;transform:none}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a href="#top" class="logo" aria-label="Home">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8.66 5v8l-8.66 5L3.34 16v-8L12 3z" stroke="currentColor" stroke-width="1.5"/></svg>
-        <span>Seungkyum Kim</span>
-      </a>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button class="btn btn-ghost theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v2m0 14v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M3 12h2m14 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M15.5 12a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        Theme
-      </button>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="tabs glass" aria-label="Sections">
+  <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.4"/><rect x="13" y="3" width="8" height="8" rx="2.4"/><rect x="3" y="13" width="8" height="8" rx="2.4"/><rect x="13" y="13" width="8" height="8" rx="2.4"/></svg>Projects</a>
+  <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 20.2C3.5 16 7.3 13.6 12 13.6s8.5 2.4 8.5 6.6c0 .5-.4.8-.9.8H4.4c-.5 0-.9-.3-.9-.8z"/></svg>About</a>
+  <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4.6" height="9" rx="1.5"/><rect x="9.7" y="7.5" width="4.6" height="13.5" rx="1.5"/><rect x="16.4" y="3" width="4.6" height="18" rx="1.5"/></svg>Skills</a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5.2 0-9.4 3.5-9.4 7.9 0 2.5 1.4 4.7 3.5 6.2-.1 1-.6 2-1.3 2.8-.2.3 0 .7.4.6 1.7-.2 3.2-.9 4.3-1.8.8.1 1.6.2 2.5.2 5.2 0 9.4-3.6 9.4-8s-4.2-7.9-9.4-7.9z"/></svg>Contact</a>
+</nav>
+
+<main id="main">
+  <header class="hero wrap" id="top">
+    <h1>Seungkyum Kim</h1>
+    <p class="intro">KOICA professional and MSc (Social Science Research Methods, Politics) at the University of Bristol. I turn messy public data into decisions — focusing on international development, monitoring &amp; evaluation, and evidence-informed policy.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
     </div>
+    <dl class="facts">
+      <div><dt>International development experience</dt><dd>7+ years</dd></div>
+      <div><dt>Portfolio managed (Ghana, KOICA)</dt><dd>$64M</dd></div>
+      <div><dt>Data analysis &amp; visualization</dt><dd>R and Python</dd></div>
+    </dl>
   </header>
 
-  <main id="top">
-    <section class="hero wrap">
-      <div class="grid-hero">
-        <div>
-          <span class="chip">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            Data • Policy • Development
-          </span>
-          <h1>Hi, I’m <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Seungkyum Kim</span>.</h1>
-          <p class="sub">KOICA professional and MSc (Social Science Research Methods, Politics) at the University of Bristol. I turn messy public data into decisions — focusing on international development, monitoring & evaluation, and evidence-informed policy.</p>
-          <div class="badges">
-            <a class="btn" href="#projects">View Projects</a>
-            <a class="btn" href="#contact">Get in Touch</a>
-          </div>
-          <div class="kpi">
-            <div class="k"><h3>7+ yrs</h3><p>International development experience</p></div>
-            <div class="k"><h3>$64M</h3><p>Portfolio managed (Ghana, KOICA)</p></div>
-            <div class="k"><h3>R • Python</h3><p>Data analysis & visualization</p></div>
-          </div>
+  <section id="projects" class="wrap">
+    <h2>Selected projects</h2>
+    <div class="work">
+      <a class="item wide" href="projects/migration-map/">
+        <img class="map" src="projects/migration-map/thumb.svg" width="1200" height="560" alt="World map with lines for the 60 largest migration flows of 2022">
+        <div class="body">
+          <h3>Global Migration Flows, 2019–2022</h3>
+          <p>Interactive map of estimated migration between 181 countries and territories, by year, direction and country. In English.</p>
+          <p class="tools">Meta AI for Good, Node.js, D3.js</p>
+          <span class="open">Explore the map</span>
         </div>
-        <div class="card hero-card">
-          <div style="display:flex; gap:16px; align-items:center">
-            <div>
-              <h3 style="margin:0 0 6px">Based in Bristol, UK</h3>
-              <p class="lead" style="margin:0">Exploring data for public good • Building a portfolio across ODA analytics, policy evaluation, and ML for social science.</p>
-              <div class="badges" style="margin-top:12px">
-                <a class="btn" href="https://github.com/naneunya-tech" target="_blank" rel="noreferrer">GitHub</a>
-              </div>
-            </div>
-          </div>
+      </a>
+      <a class="item" href="projects/oda-report/">
+        <picture><source srcset="projects/oda-report/thumb-dark.png" media="(prefers-color-scheme: dark)"><img class="pic" src="projects/oda-report/thumb-light.png" width="1000" height="625" alt="Chart of Korea’s largest aid recipients, 2016–18 against 2023–25" loading="lazy"></picture>
+        <div class="body">
+          <h3>Korea’s ODA Flows, 2016–2025</h3>
+          <p>How the size, partner countries and sectors of Korea’s bilateral aid have changed compared with other DAC donors, with ideas for programme planning. In Korean.</p>
+          <p class="tools">OECD CRS, Python, D3.js</p>
+          <span class="open">Read the report</span>
         </div>
-      </div>
-    </section>
-
-    <section id="about" class="wrap">
-      <h2 class="section">About</h2>
-      <p class="lead">I work where <strong>data</strong> meets <strong>development impact</strong> — bridging policy questions with quantitative analysis and clear storytelling. My recent focus: <em>evaluation design, causal inference basics, and reproducible workflows</em> in R/Python.</p>
-      <div class="about">
-        <div class="box card">
-          <h3>Experience</h3>
-          <div class="timeline">
-            <div class="t-item reveal"><span class="t-dot"></span>
-              <p class="t-title">Portfolio Manager (Ghana) — KOICA HQ</p>
-              <p class="t-meta">Managed 8 projects / ~$64M • Strategy & M&E • 2023–2025</p>
-            </div>
-            <div class="t-item reveal"><span class="t-dot"></span>
-              <p class="t-title">Budget & Planning — KOICA</p>
-              <p class="t-meta">Program budgeting • Data-driven reporting • 2021–2023</p>
-            </div>
-            <div class="t-item reveal"><span class="t-dot"></span>
-              <p class="t-title">West Africa Dept. — KOICA</p>
-              <p class="t-meta">Regional portfolio advisory • 2018–2021</p>
-            </div>
-          </div>
+      </a>
+      <a class="item" href="projects/earthquake-change/">
+        <img class="pic" src="projects/earthquake-change/thumb.jpg" width="820" height="461" alt="Three radar maps of Antakya: before, across the earthquake, and unusual change" loading="lazy">
+        <div class="body">
+          <h3>Mapping Earthquake Change in Antakya, 2023</h3>
+          <p>Satellite radar map of change after the February 2023 earthquakes in Türkiye, checked against expert damage grades to show what it can and cannot tell. In English.</p>
+          <p class="tools">Sentinel-1 InSAR, Python, Copernicus EMS</p>
+          <span class="open">See the results</span>
         </div>
-        <div class="box card">
-          <h3>Highlights</h3>
-          <ul>
-            <li>Minister of Foreign Affairs Award (2021)</li>
-            <li>University of Bristol — MSc SSRM (Politics), 2025–2026</li>
-            <li>Yonsei University — BSc Information & Industrial Engineering</li>
-          </ul>
-          <div class="tags" style="margin-top:10px">
-            <span class="tag">Monitoring & Evaluation</span>
-            <span class="tag">Causal Thinking</span>
-            <span class="tag">R / tidyverse</span>
-            <span class="tag">Python / pandas</span>
-            <span class="tag">Tableau & Power BI</span>
-            <span class="tag">Policy Analysis</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="wrap">
-      <h2 class="section">Selected Projects</h2>
-      <p class="lead">A few things I’ve built or am building. More on GitHub.</p>
-      <div class="projects">
-        <article class="project card reveal">
-          <div class="thumb"><img src="projects/oda-report/thumb.jpg" alt="Charts from the Korea ODA report" loading="lazy"></div>
-          <h3 style="margin:0">Korea’s ODA Flows, 2016–2025</h3>
-          <p class="lead">How the size, partner countries and sectors of Korea’s bilateral aid have changed compared with other DAC donors, with ideas for programme planning. In Korean.</p>
-          <div class="meta">
-            <span class="pill">OECD CRS</span>
-            <span class="pill">Python</span>
-            <span class="pill">D3.js</span>
-          </div>
-          <a class="btn" href="projects/oda-report/" aria-label="View Korea’s ODA Flows, 2016–2025">View</a>
-        </article>
-        <article class="project card reveal">
-          <div class="thumb"><img src="projects/migration-map/thumb.jpg" alt="World map of migration flows" loading="lazy"></div>
-          <h3 style="margin:0">Global Migration Flows, 2019–2022</h3>
-          <p class="lead">Interactive map of estimated migration between 181 countries and territories, by year, direction and country. In English.</p>
-          <div class="meta">
-            <span class="pill">Meta AI for Good</span>
-            <span class="pill">Node.js</span>
-            <span class="pill">D3.js</span>
-          </div>
-          <a class="btn" href="projects/migration-map/" aria-label="View Global Migration Flows, 2019–2022">View</a>
-        </article>
-        <article class="project card reveal">
-          <div class="thumb"><img src="projects/earthquake-change/thumb.jpg" alt="Three radar maps of Antakya: before, across the earthquake, and unusual change" loading="lazy"></div>
-          <h3 style="margin:0">Mapping Earthquake Change in Antakya, 2023</h3>
-          <p class="lead">Satellite radar map of change after the February 2023 earthquakes in Türkiye, checked against expert damage grades to show what it can and cannot tell. In English.</p>
-          <div class="meta">
-            <span class="pill">Sentinel-1 InSAR</span>
-            <span class="pill">Python</span>
-            <span class="pill">Copernicus EMS</span>
-          </div>
-          <a class="btn" href="projects/earthquake-change/" aria-label="View Mapping Earthquake Change in Antakya, 2023">View</a>
-        </article>
-        <article class="project card reveal">
-          <div class="thumb">ODA Dashboard</div>
-          <h3 style="margin:0">ODA Country Dashboard</h3>
-          <p class="lead">Exploratory dashboard tracking ODA flows, sectors, and outcomes for West Africa. Built with <strong>R (shiny)</strong> and <strong>plotly</strong>.</p>
-          <div class="meta">
-            <span class="pill">R / Shiny</span>
-            <span class="pill">Plotly</span>
-            <span class="pill">Data Wrangling</span>
-          </div>
-        </article>
-        <article class="project card reveal">
-          <div class="thumb">Policy Eval</div>
-          <h3 style="margin:0">Policy Evaluation Starter</h3>
-          <p class="lead">Reusable template for <strong>difference-in-differences</strong> and <strong>synthetic control</strong> analyses with tidy reporting.</p>
-          <div class="meta">
-            <span class="pill">R</span>
-            <span class="pill">Causal Inference</span>
-            <span class="pill">Quarto</span>
-          </div>
-        </article>
-        <article class="project card reveal">
-          <div class="thumb">ML • Social</div>
-          <h3 style="margin:0">ML for Social Data</h3>
-          <p class="lead">Classification & forecasting on public datasets (education, health, climate). Emphasis on <strong>explainability</strong>.</p>
-          <div class="meta">
-            <span class="pill">Python</span>
-            <span class="pill">scikit‑learn</span>
-            <span class="pill">SHAP</span>
-          </div>
-        </article>
-        <article class="project card reveal">
-          <div class="thumb">Blog</div>
-          <h3 style="margin:0">Methods Notes</h3>
-          <p class="lead">Concise explainers on research design (from <em>Positivism</em> to <em>Interpretivism</em>) and practical data tips.</p>
-          <div class="meta">
-            <span class="pill">Writing</span>
-            <span class="pill">Teaching</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="skills" class="wrap">
-      <h2 class="section">Skills</h2>
-      <div class="skills">
-        <div class="skill card reveal">
-          <h3>Data • Analytics</h3>
-          <p class="lead">From cleaning to communicating results.</p>
-          <div class="meter" aria-label="pandas"><span style="width:88%"></span></div>
-          <div class="meter" aria-label="tidyverse" style="margin-top:8px"><span style="width:82%"></span></div>
-          <div class="meter" aria-label="viz" style="margin-top:8px"><span style="width:85%"></span></div>
-        </div>
-        <div class="skill card reveal">
-          <h3>Policy • Evaluation</h3>
-          <ul>
-            <li>Monitoring & Evaluation frameworks</li>
-            <li>Quasi‑experimental designs (intro)</li>
-            <li>Survey design & field ops</li>
-          </ul>
-        </div>
-        <div class="skill card reveal">
-          <h3>Communication</h3>
-          <ul>
-            <li>Executive summaries & dashboards</li>
-            <li>Stakeholder workshops</li>
-            <li>Bilingual (Korean • English) + French fluent</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="wrap">
-      <h2 class="section">Contact</h2>
-      <div class="contact-grid">
-        <div class="card" style="padding:18px">
-          <h3>Let’s collaborate</h3>
-          <p class="lead">Have a project, a dataset, or an idea? I’m open to collaborations in public policy, international development, and data analytics.</p>
-        </div>
-        <div class="card" style="padding:18px">
-          <h3>Elsewhere</h3>
-          <ul>
-            <li><a href="https://github.com/naneunya-tech" target="_blank" rel="noreferrer">GitHub</a></li>
-          </ul>
-          <div class="chip" style="margin-top:14px">Available for data‑policy projects</div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap" style="display:flex; justify-content:space-between; align-items:center">
-      <p>© <span id="year"></span> Seungkyum Kim. Built with vanilla HTML • CSS • JS.</p>
-      <a href="#top" class="btn btn-ghost" id="toTop" aria-label="Back to top">↑ Back to top</a>
+      </a>
     </div>
-  </footer>
 
-  <script>
-    // Year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    <h3 class="sub">More work</h3>
+    <ul class="list">
+      <li><b>ODA Country Dashboard</b><span class="end">R / Shiny, Plotly</span><span class="full">Exploratory dashboard tracking ODA flows, sectors, and outcomes for West Africa.</span></li>
+      <li><b>Policy Evaluation Starter</b><span class="end">R, Quarto</span><span class="full">Reusable template for difference-in-differences and synthetic control analyses with tidy reporting.</span></li>
+      <li><b>ML for Social Data</b><span class="end">Python, scikit‑learn, SHAP</span><span class="full">Classification &amp; forecasting on public datasets (education, health, climate), with an emphasis on explainability.</span></li>
+      <li><b>Methods Notes</b><span class="end">Writing, teaching</span><span class="full">Concise explainers on research design (from Positivism to Interpretivism) and practical data tips.</span></li>
+    </ul>
+  </section>
 
-    // Smooth anchor scroll
-    document.querySelectorAll('a[href^="#"]').forEach(a=>{
-      a.addEventListener('click', e=>{
-        const href = a.getAttribute('href');
-        if(href && href.startsWith('#') && href.length>1){
-          e.preventDefault();
-          document.querySelector(href)?.scrollIntoView({behavior:'smooth'});
-        }
-      });
-    });
+  <section id="about" class="wrap">
+    <h2>About</h2>
+    <p class="lead">I work where data meets development impact — bridging policy questions with quantitative analysis and clear storytelling. My recent focus: evaluation design, causal inference basics, and reproducible workflows in R/Python. Based in Bristol, UK.</p>
+    <div class="cols">
+      <div>
+        <h3 class="sub">Experience</h3>
+        <ul class="list">
+          <li><b>Portfolio Manager (Ghana), KOICA HQ</b><span class="end">2023–2025</span><span class="full">Managed 8 projects / ~$64M. Strategy and M&amp;E.</span></li>
+          <li><b>Budget &amp; Planning, KOICA</b><span class="end">2021–2023</span><span class="full">Program budgeting and data-driven reporting.</span></li>
+          <li><b>West Africa Dept., KOICA</b><span class="end">2018–2021</span><span class="full">Regional portfolio advisory.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">Education and awards</h3>
+        <ul class="list">
+          <li><b>University of Bristol</b><span class="end">2025–2026</span><span class="full">MSc Social Science Research Methods (Politics)</span></li>
+          <li><b>Yonsei University</b><span class="full">BSc Information &amp; Industrial Engineering</span></li>
+          <li><b>Minister of Foreign Affairs Award</b><span class="end">2021</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    // Reveal on scroll
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(el=>{
-        if(el.isIntersecting){ el.target.classList.add('in'); io.unobserve(el.target);} 
-      })
-    }, {threshold: .12});
-    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+  <section id="skills" class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Data and analytics</h3><ul><li>Python / pandas</li><li>R / tidyverse</li><li>Tableau &amp; Power BI</li><li>Data cleaning &amp; visualization</li></ul></div>
+      <div><h3>Policy and evaluation</h3><ul><li>Monitoring &amp; evaluation frameworks</li><li>Quasi‑experimental designs (intro)</li><li>Causal thinking &amp; policy analysis</li><li>Survey design &amp; field ops</li></ul></div>
+      <div><h3>Communication</h3><ul><li>Executive summaries &amp; dashboards</li><li>Stakeholder workshops</li><li>Korean and English (bilingual)</li><li>French (fluent)</li></ul></div>
+    </div>
+  </section>
 
-    // Theme toggle (light/dark) using attribute on html
-    const root = document.documentElement;
-    const key = 'pref-theme';
-    function setTheme(mode){
-      if(mode==='light'){
-        root.style.setProperty('--bg', '#fbfdff');
-        root.style.setProperty('--surface', '#ffffff');
-        root.style.setProperty('--muted', '#586174');
-        root.style.setProperty('--text', '#0c1020');
-        root.style.setProperty('--card', '#f6f8fb');
-        root.style.setProperty('--shadow', '0 10px 30px rgba(12,16,32,.12)');
-      } else {
-        root.style.setProperty('--bg', '#0b0c10');
-        root.style.setProperty('--surface', '#121318');
-        root.style.setProperty('--muted', '#8a8f98');
-        root.style.setProperty('--text', '#e6e8eb');
-        root.style.setProperty('--card', '#171923');
-        root.style.setProperty('--shadow', '0 10px 30px rgba(0,0,0,.35)');
-      }
-      localStorage.setItem(key, mode);
-    }
-    const saved = localStorage.getItem(key);
-    if(saved){ setTheme(saved); }
-    document.getElementById('themeToggle').addEventListener('click', ()=>{
-      const cur = localStorage.getItem(key) || (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
-      setTheme(cur==='light'?'dark':'light');
-    });
+  <section id="contact" class="wrap">
+    <h2>Let’s collaborate</h2>
+    <p class="lead">Have a project, a dataset, or an idea? I’m open to collaborations in public policy, international development, and data analytics.</p>
+    <a class="btn" href="https://github.com/naneunya-tech">Find me on GitHub</a>
+  </section>
+</main>
+<footer class="wrap">© <span id="year">2027</span> Seungkyum Kim</footer>
 
-    // Back to top reveal
-    const toTop = document.getElementById('toTop');
-    const topIO = new IntersectionObserver(([e])=>{
-      toTop.style.opacity = e.isIntersecting? '.0' : '1';
-    });
-    topIO.observe(document.querySelector('main'));
-  </script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+// Mark the tab for the section being read
+const tabs = [...document.querySelectorAll('.tabs a')], secs = tabs.map(a => document.querySelector(a.hash));
+let queued = false;
+function mark() {
+  queued = false;
+  const line = innerHeight * .4, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+  let on = secs.findLastIndex(s => s.getBoundingClientRect().top <= line);
+  if (end) on = secs.length - 1;
+  tabs.forEach((a, i) => i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, {passive: true});
+addEventListener('resize', mark);
+mark();
+</script>
 </body>
 </html>
